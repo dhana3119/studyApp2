@@ -1,0 +1,1906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>10th Std Study Planner | TN Board 2026–27</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f0f14;--surface:#16161f;--surface2:#1e1e2a;--surface3:#252535;
+  --border:#2a2a3d;--text:#e8e8f0;--text2:#9090a8;--text3:#5a5a72;
+  --accent:#7c6af7;--accent2:#a78bfa;--accent3:#c4b5fd;
+  --gold:#f4c842;--green:#4ade80;--red:#f87171;--blue:#60a5fa;
+  --orange:#fb923c;--pink:#f472b6;
+  --tamil:#f472b6;--english:#60a5fa;--maths:#4ade80;--science:#fb923c;--social:#a78bfa;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+
+/* SIDEBAR */
+.sidebar{position:fixed;left:0;top:0;width:64px;height:100vh;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;align-items:center;padding:16px 0;gap:4px;z-index:100;transition:width .3s ease;}
+.sidebar.expanded{width:220px;}
+.sidebar-logo{font-family:'Playfair Display',serif;font-size:22px;color:var(--accent2);margin-bottom:16px;white-space:nowrap;overflow:hidden;padding:0 8px;display:flex;align-items:center;gap:8px;}
+.logo-icon{font-size:26px;flex-shrink:0;}
+.logo-text{display:none;font-size:13px;font-weight:600;}
+.sidebar.expanded .logo-text{display:inline;}
+.nav-item{width:calc(100% - 12px);padding:10px 12px;border-radius:10px;cursor:pointer;display:flex;align-items:center;gap:12px;transition:all .2s;color:var(--text2);font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;}
+.nav-item:hover{background:var(--surface2);color:var(--text);}
+.nav-item.active{background:linear-gradient(135deg,rgba(124,106,247,.25),rgba(167,139,250,.15));color:var(--accent3);}
+.nav-icon{font-size:18px;flex-shrink:0;}
+.nav-label{display:none;}
+.sidebar.expanded .nav-label{display:inline;}
+.toggle-btn{margin-top:auto;cursor:pointer;color:var(--text3);font-size:20px;padding:8px;transition:color .2s;}
+.toggle-btn:hover{color:var(--text);}
+
+/* STORAGE NOTICE */
+.storage-notice{position:fixed;bottom:12px;left:70px;background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.3);color:var(--green);font-size:11px;padding:5px 10px;border-radius:6px;z-index:99;transition:left .3s;}
+.sidebar.expanded~.storage-notice{left:226px;}
+
+/* MAIN */
+.main{margin-left:64px;padding:22px;min-height:100vh;transition:margin-left .3s ease;}
+.sidebar.expanded~.main{margin-left:220px;}
+
+/* SECTIONS */
+.section{display:none;animation:fadeIn .25s ease;}
+.section.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+/* PAGE HEADER */
+.page-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px;}
+.page-title{font-family:'Playfair Display',serif;font-size:24px;color:var(--text);}
+.page-subtitle{color:var(--text2);font-size:12px;margin-top:2px;}
+
+/* CARDS */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;}
+.card-title{font-size:12px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px;}
+
+/* DASHBOARD */
+.dash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:20px;}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;position:relative;overflow:hidden;}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:14px 14px 0 0;}
+.stat-card.tamil::before{background:var(--tamil);}
+.stat-card.english::before{background:var(--english);}
+.stat-card.maths::before{background:var(--maths);}
+.stat-card.science::before{background:var(--science);}
+.stat-card.social::before{background:var(--social);}
+.stat-card.overall::before{background:linear-gradient(90deg,var(--accent),var(--gold));}
+.stat-label{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;}
+.stat-val{font-family:'DM Mono',monospace;font-size:26px;color:var(--text);margin:4px 0;}
+.stat-pct{font-size:11px;color:var(--text2);}
+.stat-bar{height:3px;background:var(--border);border-radius:2px;margin-top:8px;overflow:hidden;}
+.stat-bar-fill{height:100%;border-radius:2px;transition:width .5s;}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media(max-width:700px){.two-col{grid-template-columns:1fr;}}
+
+/* CALENDAR */
+.cal-layout{display:grid;grid-template-columns:1fr 320px;gap:16px;}
+@media(max-width:900px){.cal-layout{grid-template-columns:1fr;}}
+.cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.cal-nav-btn{background:var(--surface2);border:1px solid var(--border);color:var(--text);width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.cal-nav-btn:hover{background:var(--surface3);}
+.cal-month-label{font-family:'Playfair Display',serif;font-size:17px;}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;}
+.cal-day-label{text-align:center;font-size:10px;color:var(--text3);padding:5px 0;font-weight:600;text-transform:uppercase;letter-spacing:.05em;}
+.cal-day{min-height:64px;border-radius:7px;display:flex;flex-direction:column;align-items:stretch;cursor:pointer;font-size:12px;position:relative;transition:all .2s;padding:4px 3px 3px;}
+.cal-day-num{font-size:12px;font-weight:500;text-align:center;margin-bottom:2px;line-height:1.4;}
+.cal-day:hover:not(.empty){background:var(--surface2);}
+.cal-day.today .cal-day-num{background:var(--accent);color:white;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;margin:0 auto 2px;}
+.cal-day.selected{background:rgba(124,106,247,.18);}
+.cal-day.empty{cursor:default;min-height:64px;}
+.cal-chip{font-size:9px;padding:1px 4px;border-radius:3px;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:white;font-weight:600;line-height:1.5;cursor:pointer;}
+.cal-chip.todo-chip{opacity:.9;}
+.event-item{background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:10px 12px;margin-bottom:6px;display:flex;align-items:center;gap:10px;transition:all .2s;}
+.event-item:hover{border-color:var(--accent);}
+.event-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+.event-info{flex:1;min-width:0;}
+.event-title{font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.event-time{font-size:10px;color:var(--text2);margin-top:1px;}
+.event-del{color:var(--text3);cursor:pointer;padding:3px;border-radius:4px;font-size:13px;transition:color .2s;flex-shrink:0;}
+.event-del:hover{color:var(--red);}
+.reminder-badge{font-size:9px;background:rgba(244,200,66,.15);color:var(--gold);border:1px solid rgba(244,200,66,.3);padding:1px 5px;border-radius:3px;margin-left:4px;}
+
+/* PROGRESS TRACKER */
+.subject-tabs{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap;}
+.subject-tab{padding:7px 14px;border-radius:30px;border:1px solid var(--border);cursor:pointer;font-size:12px;font-weight:600;transition:all .2s;color:var(--text2);}
+.subject-tab:hover{border-color:var(--accent);color:var(--text);}
+.subject-tab.active{color:white;border-color:transparent;}
+.subject-tab.tamil.active{background:var(--tamil);}
+.subject-tab.english.active{background:var(--english);}
+.subject-tab.maths.active{background:var(--maths);color:#000;}
+.subject-tab.science.active{background:var(--science);color:#000;}
+.subject-tab.social.active{background:var(--social);}
+
+.subject-overall-bar{margin-bottom:16px;padding:14px 16px;background:var(--surface2);border-radius:12px;border:1px solid var(--border);}
+.subject-progress-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.subject-progress-name{font-size:13px;font-weight:600;}
+.subject-progress-num{font-family:'DM Mono',monospace;font-size:12px;color:var(--text2);}
+.big-progress-bar{height:6px;background:var(--surface3);border-radius:3px;overflow:hidden;}
+.big-progress-fill{height:100%;border-radius:3px;transition:width .5s ease;}
+
+.chapter-group{margin-bottom:8px;}
+.chapter-header{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:11px 14px;cursor:pointer;display:flex;align-items:center;gap:10px;transition:all .2s;user-select:none;}
+.chapter-header:hover{border-color:var(--accent);}
+.chapter-toggle{color:var(--text3);font-size:11px;transition:transform .2s;flex-shrink:0;}
+.chapter-group.open .chapter-toggle{transform:rotate(90deg);}
+.chapter-name{flex:1;font-size:12px;font-weight:500;line-height:1.4;}
+.chapter-progress-bar{width:70px;height:3px;background:var(--surface3);border-radius:2px;overflow:hidden;flex-shrink:0;}
+.chapter-progress-fill{height:100%;border-radius:2px;transition:width .4s ease;}
+.chapter-pct{font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);width:26px;text-align:right;flex-shrink:0;}
+.chapter-body{padding:4px 0;display:none;}
+.chapter-group.open .chapter-body{display:block;}
+
+/* Exercise sub-groups */
+.exercise-group{margin:2px 0 2px 20px;border-left:2px solid var(--border);padding-left:8px;}
+.exercise-group-label{font-size:10px;color:var(--text3);font-weight:600;padding:5px 8px 2px;text-transform:uppercase;letter-spacing:.05em;}
+
+.topic-item{display:flex;align-items:flex-start;gap:10px;padding:6px 10px;border-radius:7px;transition:background .15s;cursor:pointer;}
+.topic-item:hover{background:var(--surface2);}
+.topic-check{width:15px;height:15px;border:2px solid var(--border);border-radius:4px;flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;transition:all .2s;cursor:pointer;}
+.topic-check.checked{background:var(--accent);border-color:var(--accent);color:white;font-size:9px;}
+.topic-label{font-size:12px;color:var(--text2);line-height:1.5;flex:1;}
+.topic-item.done .topic-label{text-decoration:line-through;color:var(--text3);}
+.type-badge{font-size:9px;padding:1px 5px;border-radius:3px;font-weight:600;letter-spacing:.03em;white-space:nowrap;flex-shrink:0;margin-top:3px;}
+.type-exercise{background:rgba(96,165,250,.15);color:var(--blue);}
+.type-theory{background:rgba(167,139,250,.15);color:var(--social);}
+.type-activity{background:rgba(251,146,60,.15);color:var(--orange);}
+.type-writing{background:rgba(244,200,66,.15);color:var(--gold);}
+.type-grammar{background:rgba(74,222,128,.15);color:var(--green);}
+
+/* TODO */
+.todo-header-row{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap;}
+.todo-add-btn{background:var(--accent);color:white;border:none;border-radius:9px;padding:9px 18px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:7px;transition:background .2s;}
+.todo-add-btn:hover{background:#6d5cf0;}
+.todo-filters{display:flex;gap:6px;flex-wrap:wrap;}
+.todo-filter{padding:5px 11px;border-radius:6px;border:1px solid var(--border);color:var(--text2);font-size:11px;cursor:pointer;background:transparent;font-family:'DM Sans',sans-serif;transition:all .2s;}
+.todo-filter.active{background:var(--accent);color:white;border-color:var(--accent);}
+
+.todo-task{background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:12px 14px;margin-bottom:7px;display:flex;align-items:flex-start;gap:10px;transition:all .2s;position:relative;overflow:hidden;}
+.todo-task::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;}
+.todo-task.priority-high::before{background:var(--red);}
+.todo-task.priority-medium::before{background:var(--gold);}
+.todo-task.priority-low::before{background:var(--green);}
+.todo-task.done-task{opacity:.5;}
+.todo-task.done-task .task-title{text-decoration:line-through;color:var(--text3);}
+.task-check{width:17px;height:17px;border:2px solid var(--border);border-radius:50%;flex-shrink:0;margin-top:2px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.task-check.checked{background:var(--green);border-color:var(--green);color:#000;font-size:10px;}
+.task-body{flex:1;min-width:0;}
+.task-title{font-size:13px;font-weight:500;margin-bottom:4px;}
+.task-meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.task-tag{font-size:10px;padding:2px 6px;border-radius:4px;font-weight:600;}
+.task-date{font-size:10px;color:var(--text2);display:flex;align-items:center;gap:3px;}
+.task-actions{display:flex;gap:2px;align-items:center;flex-shrink:0;}
+.task-btn{color:var(--text3);cursor:pointer;padding:4px;border-radius:4px;font-size:13px;transition:color .2s;background:none;border:none;font-family:'DM Sans',sans-serif;}
+.task-btn:hover{color:var(--text);}
+.task-btn.del:hover{color:var(--red);}
+.task-btn.edit:hover{color:var(--accent2);}
+.done-section-label{font-size:11px;color:var(--text3);font-weight:600;text-transform:uppercase;letter-spacing:.08em;padding:10px 0 6px;display:flex;align-items:center;gap:8px;}
+.done-divider{flex:1;height:1px;background:var(--border);}
+
+/* MODALS */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);z-index:200;display:none;align-items:center;justify-content:center;padding:20px;}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;width:100%;max-width:440px;animation:slideUp .3s ease;max-height:90vh;overflow-y:auto;}
+@keyframes slideUp{from{transform:translateY(20px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+.modal-title{font-family:'Playfair Display',serif;font-size:19px;margin-bottom:18px;}
+
+/* FORMS */
+.form-group{margin-bottom:12px;}
+.form-label{font-size:11px;color:var(--text2);margin-bottom:5px;display:block;font-weight:500;}
+.form-input,.form-select,.form-textarea{width:100%;background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:9px 11px;font-family:'DM Sans',sans-serif;font-size:13px;transition:border-color .2s;outline:none;}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--accent);}
+.form-textarea{resize:vertical;min-height:70px;}
+.form-select option{background:var(--surface2);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.btn{padding:9px 16px;border-radius:8px;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;transition:all .2s;}
+.btn-primary{background:var(--accent);color:white;}
+.btn-primary:hover{background:#6d5cf0;}
+.btn-secondary{background:var(--surface2);color:var(--text);border:1px solid var(--border);}
+.btn-secondary:hover{background:var(--surface3);}
+.btn-row{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;}
+.color-picker-row{display:flex;gap:7px;flex-wrap:wrap;}
+.color-swatch{width:26px;height:26px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:border-color .2s;}
+.color-swatch.selected{border-color:white;}
+
+/* TOAST */
+.toast-container{position:fixed;top:16px;right:16px;z-index:999;display:flex;flex-direction:column;gap:6px;}
+.toast{background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:10px 14px;font-size:12px;max-width:280px;animation:toastIn .3s ease;display:flex;align-items:center;gap:8px;box-shadow:0 8px 24px rgba(0,0,0,.4);}
+.toast-icon{font-size:16px;}
+@keyframes toastIn{from{transform:translateX(20px);opacity:0;}to{transform:translateX(0);opacity:1;}}
+
+/* EMPTY */
+.empty-state{text-align:center;padding:32px 16px;color:var(--text3);}
+.empty-icon{font-size:36px;margin-bottom:10px;}
+.empty-state p{font-size:12px;}
+
+/* scrollbar */
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
+
+@media(max-width:600px){
+  .main{padding:14px;margin-left:56px;}
+  .sidebar{width:56px;}
+  .dash-grid{grid-template-columns:repeat(2,1fr);}
+  .two-col{grid-template-columns:1fr;}
+  .form-row{grid-template-columns:1fr;}
+  .cal-layout{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <span class="logo-icon">📚</span>
+    <span class="logo-text">Study Planner</span>
+  </div>
+  <div class="nav-item active" onclick="showSection('dashboard',this)">
+    <span class="nav-icon">🏠</span><span class="nav-label">Dashboard</span>
+  </div>
+  <div class="nav-item" onclick="showSection('calendar',this)">
+    <span class="nav-icon">📅</span><span class="nav-label">Calendar</span>
+  </div>
+  <div class="nav-item" onclick="showSection('progress',this)">
+    <span class="nav-icon">📊</span><span class="nav-label">Progress Tracker</span>
+  </div>
+  <div class="nav-item" onclick="showSection('todo',this)">
+    <span class="nav-icon">✅</span><span class="nav-label">To-Do List</span>
+  </div>
+  <div class="toggle-btn" onclick="toggleSidebar()">☰</div>
+  <div class="nav-item" onclick="exportData()" title="Backup data to file" style="margin-top:4px">
+    <span class="nav-icon">📤</span><span class="nav-label">Export Backup</span>
+  </div>
+  <div class="nav-item" onclick="importData()" title="Restore from backup file">
+    <span class="nav-icon">📥</span><span class="nav-label">Import Backup</span>
+  </div>
+</nav>
+
+<div class="storage-notice" id="storageNotice">💾 Data saved locally on this device</div>
+<div class="toast-container" id="toastContainer"></div>
+
+<main class="main" id="mainContent">
+
+  <!-- DASHBOARD -->
+  <section class="section active" id="section-dashboard">
+    <div class="page-header">
+      <div>
+        <div class="page-title">Good day, Scholar! 🌟</div>
+        <div class="page-subtitle">TN Board Class 10 · 2026–2027</div>
+      </div>
+      <div style="font-size:12px;color:var(--text2)" id="todayDate"></div>
+    </div>
+    <div class="dash-grid" id="dashStats"></div>
+    <div class="two-col">
+      <div class="card"><div class="card-title">Today's Events</div><div id="dashEvents"></div></div>
+      <div class="card"><div class="card-title">Pending To-Do</div><div id="dashTodo"></div></div>
+    </div>
+  </section>
+
+  <!-- CALENDAR -->
+  <section class="section" id="section-calendar">
+    <div class="page-header">
+      <div><div class="page-title">Calendar</div><div class="page-subtitle">April 2026 – March 2027</div></div>
+      <button class="btn btn-primary" onclick="openAddEvent()">+ Add Event</button>
+    </div>
+    <div class="cal-layout">
+      <div class="card">
+        <div class="cal-nav">
+          <button class="cal-nav-btn" onclick="changeMonth(-1)">‹</button>
+          <div class="cal-month-label" id="calMonthLabel"></div>
+          <button class="cal-nav-btn" onclick="changeMonth(1)">›</button>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:12px">
+          <div class="card-title" id="selectedDateLabel">Select a date</div>
+          <div id="dayEvents"></div>
+          <div id="noEvents" style="display:none" class="empty-state"><div class="empty-icon">🗓️</div><p>No events on this date</p></div>
+        </div>
+        <div class="card"><div class="card-title">Upcoming Events</div><div id="upcomingEvents"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRESS TRACKER -->
+  <section class="section" id="section-progress">
+    <div class="page-header">
+      <div><div class="page-title">Progress Tracker</div><div class="page-subtitle">Tap a lesson to mark it complete</div></div>
+    </div>
+    <div class="subject-tabs" id="subjectTabs"></div>
+    <div id="subjectContent"></div>
+  </section>
+
+  <!-- TODO -->
+  <section class="section" id="section-todo">
+    <div class="page-header">
+      <div><div class="page-title">To-Do List</div><div class="page-subtitle">Plan · Track · Accomplish</div></div>
+    </div>
+    <div class="todo-header-row">
+      <button class="todo-add-btn" onclick="openAddTodo()">+ New Task</button>
+      <div class="todo-filters">
+        <button class="todo-filter active" onclick="filterTodo('all',this)">All</button>
+        <button class="todo-filter" onclick="filterTodo('pending',this)">Pending</button>
+        <button class="todo-filter" onclick="filterTodo('done',this)">Completed</button>
+        <button class="todo-filter" onclick="filterTodo('high',this)">🔴 High</button>
+      </div>
+    </div>
+    <div id="todoList"></div>
+  </section>
+</main>
+
+<!-- EVENT MODAL -->
+<div class="modal-overlay" id="eventModal">
+  <div class="modal">
+    <div class="modal-title">Add Event</div>
+    <div class="form-group"><label class="form-label">Event Title</label><input class="form-input" id="evtTitle" placeholder="e.g. Maths Exam, Study Session"></div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Date</label><input class="form-input" type="date" id="evtDate"></div>
+      <div class="form-group"><label class="form-label">Time</label><input class="form-input" type="time" id="evtTime"></div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Colour</label>
+      <div class="color-picker-row">
+        <div class="color-swatch selected" style="background:#7c6af7" data-color="#7c6af7" onclick="selectColor(this)"></div>
+        <div class="color-swatch" style="background:#f472b6" data-color="#f472b6" onclick="selectColor(this)"></div>
+        <div class="color-swatch" style="background:#60a5fa" data-color="#60a5fa" onclick="selectColor(this)"></div>
+        <div class="color-swatch" style="background:#4ade80" data-color="#4ade80" onclick="selectColor(this)"></div>
+        <div class="color-swatch" style="background:#fb923c" data-color="#fb923c" onclick="selectColor(this)"></div>
+        <div class="color-swatch" style="background:#f4c842" data-color="#f4c842" onclick="selectColor(this)"></div>
+        <div class="color-swatch" style="background:#f87171" data-color="#f87171" onclick="selectColor(this)"></div>
+      </div>
+    </div>
+    <div class="form-group"><label class="form-label">Notes (optional)</label><textarea class="form-textarea" id="evtNotes" placeholder="Any additional notes..."></textarea></div>
+    <div class="form-group"><label class="form-label"><input type="checkbox" id="evtReminder" style="margin-right:6px">Remind me the day before</label></div>
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="closeModal('eventModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveEvent()">Save Event</button>
+    </div>
+  </div>
+</div>
+
+<!-- TODO MODAL -->
+<div class="modal-overlay" id="todoModal">
+  <div class="modal">
+    <div class="modal-title" id="todoModalTitle">New Task</div>
+    <input type="hidden" id="editTodoId">
+    <div class="form-group"><label class="form-label">Task Title</label><input class="form-input" id="todoTitle" placeholder="What do you need to do?"></div>
+    <div class="form-group"><label class="form-label">Description (optional)</label><textarea class="form-textarea" id="todoDesc" placeholder="More details..." style="min-height:55px"></textarea></div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Subject</label>
+        <select class="form-select" id="todoSubject">
+          <option value="">None</option>
+          <option value="Tamil">Tamil</option>
+          <option value="English">English</option>
+          <option value="Mathematics">Mathematics</option>
+          <option value="Science">Science</option>
+          <option value="Social Science">Social Science</option>
+          <option value="General">General</option>
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label">Priority</label>
+        <select class="form-select" id="todoPriority">
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+          <option value="low">Low</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Due Date</label><input class="form-input" type="date" id="todoDueDate"></div>
+      <div class="form-group"><label class="form-label">Due Time</label><input class="form-input" type="time" id="todoDueTime"></div>
+    </div>
+    <div class="form-group"><label class="form-label"><input type="checkbox" id="todoAddToCalendar" style="margin-right:6px">Also add to Calendar</label></div>
+    <div class="form-group"><label class="form-label"><input type="checkbox" id="todoReminder" style="margin-right:6px">Remind me the day before</label></div>
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="closeModal('todoModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveTodo()">Save Task</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════
+// STORAGE — IndexedDB (primary) + localStorage (fallback)
+// Works on file://, http://, and https://
+// ═══════════════════════════════════════════════════════
+const STORE_KEYS = ['sp_events','sp_todos','sp_completed','sp_openChapters','sp_initialized'];
+
+let _db = null;
+
+function openDB(){
+  return new Promise((resolve, reject)=>{
+    if(_db){ resolve(_db); return; }
+    const req = indexedDB.open('StudyPlannerDB', 1);
+    req.onupgradeneeded = e => {
+      const db = e.target.result;
+      if(!db.objectStoreNames.contains('kv')){
+        db.createObjectStore('kv');
+      }
+    };
+    req.onsuccess = e => { _db = e.target.result; resolve(_db); };
+    req.onerror   = () => resolve(null); // fallback gracefully
+  });
+}
+
+async function dbGet(key, def){
+  const db = await openDB();
+  if(!db) return lsGet(key, def);
+  return new Promise(resolve=>{
+    try{
+      const tx = db.transaction('kv','readonly');
+      const req = tx.objectStore('kv').get(key);
+      req.onsuccess = ()=> resolve(req.result !== undefined ? req.result : def);
+      req.onerror   = ()=> resolve(lsGet(key, def));
+    }catch{ resolve(lsGet(key, def)); }
+  });
+}
+
+async function dbSet(key, val){
+  lsSet(key, val); // always mirror to localStorage as backup first
+  const db = await openDB();
+  if(!db) return;
+  return new Promise(resolve=>{
+    try{
+      const tx = db.transaction('kv','readwrite');
+      tx.objectStore('kv').put(val, key);
+      tx.oncomplete = resolve;
+      tx.onerror    = resolve;
+    }catch{ resolve(); }
+  });
+}
+
+// localStorage helpers (backup layer)
+function lsGet(k,d){try{const v=localStorage.getItem(k);return v!==null?JSON.parse(v):d;}catch{return d;}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){console.warn('LS full',e);}}
+
+// ═══════════════════════════════════════════════════════
+// FULL SYLLABUS DATA (no months, real exercise lists)
+// ═══════════════════════════════════════════════════════
+const SUBJECTS = {
+  tamil:{
+    name:'Tamil',color:'#f472b6',icon:'த',
+    chapters:[
+      {id:'ta1',name:'இயல் 1 – விரிவானம்',topics:[
+        {id:'ta1-t1',label:'உரைநடை: புயலிலே ஒரு தோணி (ப. சிங்காரம்)',type:'theory'},
+        {id:'ta1-t2',label:'செய்யுள்: காலக் கணிதம் (கண்ணதாசன்)',type:'theory'},
+        {id:'ta1-t3',label:'துணைப்பாடம்: கவிச்சக்கரவர்த்தியும் கவியரசும்',type:'theory'},
+        {id:'ta1-t4',label:'இலக்கணம்: சொல்லமைப்பியல் – பெயர்ச்சொல் வகைகள்',type:'theory'},
+        {id:'ta1-e1',label:'குறுவினா – பாடலில் உள்ள மோனை, எதுகை கண்டறிதல்',type:'exercise'},
+        {id:'ta1-e2',label:'சிறுவினா – பாவலரேறு சுட்டும் காரணங்கள்',type:'exercise'},
+        {id:'ta1-e3',label:'நெடுவினா – நாட்டுவளமும் சொல்வளமும்; கவிதை நயம்',type:'exercise'},
+        {id:'ta1-a1',label:'மொழியை ஆள்வோம் – படித்துச் சுவைக்க (சுந்தரகவிராயர் பாடல்)',type:'activity'},
+        {id:'ta1-a2',label:'மொழியோடு விளையாடு – பல பொருள் சொற்கள்',type:'activity'},
+      ]},
+      {id:'ta2',name:'இயல் 2 – தமிழர் வாழ்வியல் நெறிகள்',topics:[
+        {id:'ta2-t1',label:'உரைநடை',type:'theory'},
+        {id:'ta2-t2',label:'செய்யுள்',type:'theory'},
+        {id:'ta2-t3',label:'துணைப்பாடம்',type:'theory'},
+        {id:'ta2-t4',label:'இலக்கணம்: திணை மற்றும் துறை',type:'theory'},
+        {id:'ta2-e1',label:'குறுவினா',type:'exercise'},
+        {id:'ta2-e2',label:'சிறுவினா',type:'exercise'},
+        {id:'ta2-e3',label:'நெடுவினா',type:'exercise'},
+        {id:'ta2-a1',label:'மொழியை ஆள்வோம் / படைப்பு செயல்பாடு',type:'activity'},
+      ]},
+      {id:'ta3',name:'இயல் 3 – அறிவியலும் தமிழும்',topics:[
+        {id:'ta3-t1',label:'உரைநடை',type:'theory'},
+        {id:'ta3-t2',label:'செய்யுள்',type:'theory'},
+        {id:'ta3-t3',label:'இலக்கணம்: தொகை நிலை வாக்கியங்கள்',type:'theory'},
+        {id:'ta3-e1',label:'குறுவினா',type:'exercise'},
+        {id:'ta3-e2',label:'சிறுவினா',type:'exercise'},
+        {id:'ta3-e3',label:'நெடுவினா',type:'exercise'},
+        {id:'ta3-a1',label:'மொழியாளுமை செயல்பாடு',type:'activity'},
+      ]},
+      {id:'ta4',name:'இயல் 4 – உலகம் போற்றும் தமிழ்',topics:[
+        {id:'ta4-t1',label:'உரைநடை',type:'theory'},
+        {id:'ta4-t2',label:'செய்யுள்: கவிதைப்பேழை',type:'theory'},
+        {id:'ta4-t3',label:'இலக்கணம்: வாக்கிய அமைப்பு',type:'theory'},
+        {id:'ta4-e1',label:'குறுவினா',type:'exercise'},
+        {id:'ta4-e2',label:'சிறுவினா',type:'exercise'},
+        {id:'ta4-e3',label:'நெடுவினா',type:'exercise'},
+        {id:'ta4-a1',label:'மொழியை ஆள்வோம்',type:'activity'},
+      ]},
+      {id:'ta5',name:'இயல் 5 – இலக்கியப் பரிமாணங்கள்',topics:[
+        {id:'ta5-t1',label:'உரைநடை',type:'theory'},
+        {id:'ta5-t2',label:'செய்யுள்: சிலப்பதிகாரம் / புறநானூறு',type:'theory'},
+        {id:'ta5-t3',label:'இலக்கணம்: அணியிலக்கணம்',type:'theory'},
+        {id:'ta5-e1',label:'குறுவினா',type:'exercise'},
+        {id:'ta5-e2',label:'சிறுவினா',type:'exercise'},
+        {id:'ta5-e3',label:'நெடுவினா',type:'exercise'},
+      ]},
+      {id:'ta6',name:'இயல் 6 – மனித உரிமைகள்',topics:[
+        {id:'ta6-t1',label:'உரைநடை',type:'theory'},
+        {id:'ta6-t2',label:'செய்யுள்',type:'theory'},
+        {id:'ta6-t3',label:'இலக்கணம்: யாப்பிலக்கணம்',type:'theory'},
+        {id:'ta6-e1',label:'குறுவினா',type:'exercise'},
+        {id:'ta6-e2',label:'சிறுவினா',type:'exercise'},
+        {id:'ta6-e3',label:'நெடுவினா',type:'exercise'},
+        {id:'ta6-a1',label:'மொழியோடு விளையாடு',type:'activity'},
+      ]},
+      {id:'ta7',name:'இயல் 7 – ஊடகங்களும் தகவல் தொழில்நுட்பமும்',topics:[
+        {id:'ta7-t1',label:'உரைநடை',type:'theory'},
+        {id:'ta7-t2',label:'செய்யுள்',type:'theory'},
+        {id:'ta7-t3',label:'இலக்கணம்: பொருள்கோள் வகைகள்',type:'theory'},
+        {id:'ta7-e1',label:'குறுவினா',type:'exercise'},
+        {id:'ta7-e2',label:'சிறுவினா',type:'exercise'},
+        {id:'ta7-e3',label:'நெடுவினா',type:'exercise'},
+        {id:'ta7-a1',label:'செய்தி எழுதுக / படைப்பு',type:'activity'},
+      ]},
+      {id:'ta8',name:'இயல் 8 – பண்பாட்டு வேர்கள்',topics:[
+        {id:'ta8-t1',label:'உரைநடை',type:'theory'},
+        {id:'ta8-t2',label:'செய்யுள்',type:'theory'},
+        {id:'ta8-t3',label:'இலக்கணம்',type:'theory'},
+        {id:'ta8-e1',label:'குறுவினா',type:'exercise'},
+        {id:'ta8-e2',label:'சிறுவினா',type:'exercise'},
+        {id:'ta8-e3',label:'நெடுவினா',type:'exercise'},
+      ]},
+      {id:'ta9',name:'இலக்கண நெறிமுறைகள் (முழு இலக்கணம்)',topics:[
+        {id:'ta9-1',label:'எழுத்திலக்கணம்',type:'theory'},
+        {id:'ta9-2',label:'சொல்லிலக்கணம் – பகுதி, விகுதி, இடைநிலை',type:'theory'},
+        {id:'ta9-3',label:'பொருளிலக்கணம் – திணை, துறை, கூறு',type:'theory'},
+        {id:'ta9-4',label:'யாப்பிலக்கணம் – அசை, சீர், தளை, அடி',type:'theory'},
+        {id:'ta9-5',label:'அணியிலக்கணம் – உவமை, உருவக, சொல்லணி',type:'theory'},
+      ]},
+    ]
+  },
+
+  english:{
+    name:'English',color:'#60a5fa',icon:'En',
+    chapters:[
+      {id:'en1',name:'Unit 1 – His First Flight',topics:[
+        {id:'en1-t1',label:'Prose: His First Flight (Liam O\'Flaherty) – Reading',type:'theory'},
+        {id:'en1-t2',label:'Poem: Life (Naomi Long Madgett) – Reading & Analysis',type:'theory'},
+        {id:'en1-t3',label:'Supplementary: The Tempest (Drama)',type:'theory'},
+        {id:'en1-e1',label:'A. Answer the following questions in one or two sentences',type:'exercise'},
+        {id:'en1-e2',label:'B. Answer in a paragraph of about 80–100 words',type:'exercise'},
+        {id:'en1-e3',label:'C. Change the parts of speech (Noun/Verb/Adjective/Adverb chart)',type:'grammar'},
+        {id:'en1-e4',label:'D. Vocabulary – Word meanings and usage in context',type:'exercise'},
+        {id:'en1-e5',label:'E. Use the words to construct meaningful sentences',type:'exercise'},
+        {id:'en1-e6',label:'F. Continue the dialogue with at least five utterances',type:'writing'},
+        {id:'en1-e7',label:'G. Reading comprehension passage (Bungee Jumping) – Answer questions',type:'exercise'},
+        {id:'en1-e8',label:'H. Advertisement Writing – Format and sample given; write from hints',type:'writing'},
+        {id:'en1-e9',label:'I. Report Writing – Write a report in 100–120 words on given events',type:'writing'},
+        {id:'en1-g1',label:'Grammar: Noun Clauses – Identify and transform sentences',type:'grammar'},
+        {id:'en1-g2',label:'Grammar: Modals – Complete sentences using appropriate modals',type:'grammar'},
+        {id:'en1-g3',label:'Grammar: Active and Passive Voice – Change the voice',type:'grammar'},
+      ]},
+      {id:'en2',name:'Unit 2 – The Night the Ghost Got In',topics:[
+        {id:'en2-t1',label:'Prose: The Night the Ghost Got In (James Thurber)',type:'theory'},
+        {id:'en2-t2',label:'Poem: The Grumble Family',type:'theory'},
+        {id:'en2-t3',label:'Supplementary: Zigzag',type:'theory'},
+        {id:'en2-e1',label:'A. Answer in one or two sentences',type:'exercise'},
+        {id:'en2-e2',label:'B. Answer in a paragraph (100–150 words)',type:'exercise'},
+        {id:'en2-e3',label:'C. Identify the character or speaker',type:'exercise'},
+        {id:'en2-e4',label:'D. Vocabulary and word study',type:'exercise'},
+        {id:'en2-e5',label:'E. Reading comprehension passage',type:'exercise'},
+        {id:'en2-e6',label:'F. Letter Writing – Formal / Informal',type:'writing'},
+        {id:'en2-g1',label:'Grammar: Reported Speech (Direct to Indirect)',type:'grammar'},
+        {id:'en2-g2',label:'Grammar: Question Tags',type:'grammar'},
+        {id:'en2-g3',label:'Grammar: Conditional Clauses (If clauses – Type 1, 2, 3)',type:'grammar'},
+      ]},
+      {id:'en3',name:'Unit 3 – Empowered Women Navigating the World',topics:[
+        {id:'en3-t1',label:'Prose: Empowered Women Navigating the World',type:'theory'},
+        {id:'en3-t2',label:'Poem: I am Every Woman (Rakhi Nariani Shirke) – MEMORITER',type:'theory'},
+        {id:'en3-t3',label:'Supplementary: The Story of Mulan',type:'theory'},
+        {id:'en3-e1',label:'A. Answer in one or two sentences',type:'exercise'},
+        {id:'en3-e2',label:'B. Answer the questions about the poem (80–100 words)',type:'exercise'},
+        {id:'en3-e3',label:'C. Based on understanding, complete the passage',type:'exercise'},
+        {id:'en3-e4',label:'D. Vocabulary – Find synonyms/antonyms; collocations',type:'exercise'},
+        {id:'en3-e5',label:'E. Reading comprehension passage',type:'exercise'},
+        {id:'en3-e6',label:'F. Essay Writing – Write in 200 words on a topic',type:'writing'},
+        {id:'en3-e7',label:'G. ICT Corner – Research activity',type:'activity'},
+        {id:'en3-g1',label:'Grammar: Clauses – Finite and Non-finite verbs',type:'grammar'},
+        {id:'en3-g2',label:'Grammar: Rewrite sentences correcting errors',type:'grammar'},
+      ]},
+      {id:'en4',name:'Unit 4 – The Attic',topics:[
+        {id:'en4-t1',label:'Prose: The Attic (Arthur C. Clarke)',type:'theory'},
+        {id:'en4-t2',label:'Poem: The Ant and the Cricket',type:'theory'},
+        {id:'en4-t3',label:'Supplementary: The Aged Mother',type:'theory'},
+        {id:'en4-e1',label:'A. Answer in one or two sentences',type:'exercise'},
+        {id:'en4-e2',label:'B. Answer in a paragraph',type:'exercise'},
+        {id:'en4-e3',label:'C. Choose the correct answer',type:'exercise'},
+        {id:'en4-e4',label:'D. Match the following (characters / events)',type:'exercise'},
+        {id:'en4-e5',label:'E. Vocabulary – Compound words / Phrasal verbs',type:'exercise'},
+        {id:'en4-e6',label:'F. Reading comprehension',type:'exercise'},
+        {id:'en4-e7',label:'G. Paragraph Writing',type:'writing'},
+        {id:'en4-g1',label:'Grammar: Compound and Complex Sentences',type:'grammar'},
+        {id:'en4-g2',label:'Grammar: Prepositions – Fill in the blanks',type:'grammar'},
+      ]},
+      {id:'en5',name:'Unit 5 – Tech Bloomers',topics:[
+        {id:'en5-t1',label:'Prose: Tech Bloomers',type:'theory'},
+        {id:'en5-t2',label:'Poem: The Secret of the Machines (Rudyard Kipling) – MEMORITER',type:'theory'},
+        {id:'en5-t3',label:'Supplementary: A Day in 2889 of an American Journalist (Jules Verne)',type:'theory'},
+        {id:'en5-e1',label:'A. Answer in one or two sentences',type:'exercise'},
+        {id:'en5-e2',label:'B. Answer in a paragraph',type:'exercise'},
+        {id:'en5-e3',label:'C. Read the lines and answer (poem questions)',type:'exercise'},
+        {id:'en5-e4',label:'D. Reading comprehension',type:'exercise'},
+        {id:'en5-e5',label:'E. Email / Informal letter writing',type:'writing'},
+        {id:'en5-e6',label:'F. Report / Notice Writing',type:'writing'},
+        {id:'en5-g1',label:'Grammar: Phrasal Verbs – Use in sentences',type:'grammar'},
+        {id:'en5-g2',label:'Grammar: Relative Pronouns (who, which, that)',type:'grammar'},
+      ]},
+      {id:'en6',name:'Unit 6 – The Last Lesson',topics:[
+        {id:'en6-t1',label:'Prose: The Last Lesson (Alphonse Daudet)',type:'theory'},
+        {id:'en6-t2',label:'Poem: No Men Are Foreign (James Kirkup) – MEMORITER',type:'theory'},
+        {id:'en6-t3',label:'Supplementary: The Little Hero of Holland',type:'theory'},
+        {id:'en6-e1',label:'A. Answer in one or two sentences',type:'exercise'},
+        {id:'en6-e2',label:'B. Answer in a paragraph',type:'exercise'},
+        {id:'en6-e3',label:'C. Identify the character',type:'exercise'},
+        {id:'en6-e4',label:'D. Vocabulary',type:'exercise'},
+        {id:'en6-e5',label:'E. Reading comprehension',type:'exercise'},
+        {id:'en6-e6',label:'F. Write a dialogue / Speech',type:'writing'},
+        {id:'en6-g1',label:'Grammar: Degrees of Comparison',type:'grammar'},
+        {id:'en6-g2',label:'Grammar: Tenses – Identify and change tense forms',type:'grammar'},
+      ]},
+      {id:'en7',name:'Unit 7 – The Dying Detective',topics:[
+        {id:'en7-t1',label:'Prose: The Dying Detective (Arthur Conan Doyle)',type:'theory'},
+        {id:'en7-t2',label:'Poem: The House on Elm Street',type:'theory'},
+        {id:'en7-t3',label:'Supplementary: A Dilemma',type:'theory'},
+        {id:'en7-e1',label:'A. Answer in one or two sentences',type:'exercise'},
+        {id:'en7-e2',label:'B. Answer in a paragraph',type:'exercise'},
+        {id:'en7-e3',label:'C. Choose the correct answer',type:'exercise'},
+        {id:'en7-e4',label:'D. Vocabulary',type:'exercise'},
+        {id:'en7-e5',label:'E. Reading comprehension',type:'exercise'},
+        {id:'en7-e6',label:'F. Write a story / Narrative composition',type:'writing'},
+        {id:'en7-g1',label:'Grammar: Exclamatory sentences / Transformation',type:'grammar'},
+        {id:'en7-g2',label:'Grammar: Punctuation – Rewrite with correct punctuation',type:'grammar'},
+        {id:'en7-a1',label:'ICT Corner Activity',type:'activity'},
+      ]},
+    ]
+  },
+
+  maths:{
+    name:'Mathematics',color:'#4ade80',icon:'∑',
+    chapters:[
+      {id:'m1',name:'Chapter 1 – Relations and Functions',topics:[
+        {id:'m1-t1',label:'1.1 Introduction – Sets review',type:'theory'},
+        {id:'m1-t2',label:'1.2 Ordered Pair',type:'theory'},
+        {id:'m1-t3',label:'1.3 Cartesian Product',type:'theory'},
+        {id:'m1-t4',label:'1.4 Relations',type:'theory'},
+        {id:'m1-t5',label:'1.5 Functions',type:'theory'},
+        {id:'m1-t6',label:'1.6 Representation of Functions',type:'theory'},
+        {id:'m1-t7',label:'1.7 Types of Functions (one-one, onto, bijection)',type:'theory'},
+        {id:'m1-t8',label:'1.8 Special Cases of Functions (constant, identity)',type:'theory'},
+        {id:'m1-t9',label:'1.9 Composition of Functions',type:'theory'},
+        {id:'m1-t10',label:'1.10 Graphs of Linear, Quadratic, Cubic, Reciprocal Functions',type:'theory'},
+        {id:'m1-e1',label:'Exercise 1.1 – Cartesian product problems',type:'exercise'},
+        {id:'m1-e2',label:'Exercise 1.2 – Relations: domain, range, representation',type:'exercise'},
+        {id:'m1-e3',label:'Exercise 1.3 – Functions: arrow diagram, set of ordered pairs',type:'exercise'},
+        {id:'m1-e4',label:'Exercise 1.4 – Types of functions; one-one/onto verification',type:'exercise'},
+        {id:'m1-e5',label:'Exercise 1.5 – Composition of functions',type:'exercise'},
+        {id:'m1-e6',label:'Exercise 1.6 – Multiple Choice Questions (MCQ)',type:'exercise'},
+        {id:'m1-e7',label:'Unit Exercise 1 – Higher order problems',type:'exercise'},
+      ]},
+      {id:'m2',name:'Chapter 2 – Numbers and Sequences',topics:[
+        {id:'m2-t1',label:'2.1 Introduction',type:'theory'},
+        {id:'m2-t2',label:'2.2 Euclid\'s Division Lemma',type:'theory'},
+        {id:'m2-t3',label:'2.3 Euclid\'s Division Algorithm',type:'theory'},
+        {id:'m2-t4',label:'2.4 Fundamental Theorem of Arithmetic',type:'theory'},
+        {id:'m2-t5',label:'2.5 Modular Arithmetic',type:'theory'},
+        {id:'m2-t6',label:'2.6 Sequences',type:'theory'},
+        {id:'m2-t7',label:'2.7 Arithmetic Progression (AP) – nth term, Sum',type:'theory'},
+        {id:'m2-t8',label:'2.8 Series',type:'theory'},
+        {id:'m2-t9',label:'2.9 Geometric Progression (GP)',type:'theory'},
+        {id:'m2-t10',label:'2.10 Sum to n terms of GP',type:'theory'},
+        {id:'m2-t11',label:'2.11 Special Series (Σn, Σn², Σn³)',type:'theory'},
+        {id:'m2-e1',label:'Exercise 2.1 – HCF/LCM using Euclid\'s algorithm',type:'exercise'},
+        {id:'m2-e2',label:'Exercise 2.2 – Fundamental Theorem problems',type:'exercise'},
+        {id:'m2-e3',label:'Exercise 2.3 – Modular arithmetic',type:'exercise'},
+        {id:'m2-e4',label:'Exercise 2.4 – AP: nth term and sum',type:'exercise'},
+        {id:'m2-e5',label:'Exercise 2.5 – GP problems',type:'exercise'},
+        {id:'m2-e6',label:'Exercise 2.6 – Special series',type:'exercise'},
+        {id:'m2-e7',label:'Exercise 2.7 – Multiple Choice Questions (MCQ)',type:'exercise'},
+        {id:'m2-e8',label:'Unit Exercise 2 – Mixed problems',type:'exercise'},
+      ]},
+      {id:'m3',name:'Chapter 3 – Algebra',topics:[
+        {id:'m3-t1',label:'3.1 Introduction',type:'theory'},
+        {id:'m3-t2',label:'3.2 Simultaneous Linear Equations in Three Variables',type:'theory'},
+        {id:'m3-t3',label:'3.3 GCD and LCM of Polynomials',type:'theory'},
+        {id:'m3-t4',label:'3.4 Rational Expressions',type:'theory'},
+        {id:'m3-t5',label:'3.5 Square Root of Polynomials',type:'theory'},
+        {id:'m3-t6',label:'3.6 Quadratic Equations – Solving methods',type:'theory'},
+        {id:'m3-t7',label:'3.7 Graph of Variations (Direct/Inverse)',type:'theory'},
+        {id:'m3-t8',label:'3.8 Quadratic Graphs',type:'theory'},
+        {id:'m3-t9',label:'3.9 Matrices – Types, Operations, Transpose',type:'theory'},
+        {id:'m3-e1',label:'Exercise 3.1 – Linear equations in 3 variables',type:'exercise'},
+        {id:'m3-e2',label:'Exercise 3.2 – GCD/LCM of polynomials',type:'exercise'},
+        {id:'m3-e3',label:'Exercise 3.3 – Rational expressions: simplification',type:'exercise'},
+        {id:'m3-e4',label:'Exercise 3.4 – Square root of polynomials',type:'exercise'},
+        {id:'m3-e5',label:'Exercise 3.5 – Quadratic equations: factorisation',type:'exercise'},
+        {id:'m3-e6',label:'Exercise 3.6 – Completing the square',type:'exercise'},
+        {id:'m3-e7',label:'Exercise 3.7 – Quadratic formula',type:'exercise'},
+        {id:'m3-e8',label:'Exercise 3.8 – Nature of roots (discriminant)',type:'exercise'},
+        {id:'m3-e9',label:'Exercise 3.9 – Graph of variations',type:'exercise'},
+        {id:'m3-e10',label:'Exercise 3.10 – Quadratic graphs',type:'exercise'},
+        {id:'m3-e11',label:'Exercise 3.11 to 3.19 – Matrices',type:'exercise'},
+        {id:'m3-e12',label:'Exercise 3.20 – Multiple Choice Questions (MCQ)',type:'exercise'},
+        {id:'m3-e13',label:'Unit Exercise 3 – Mixed problems',type:'exercise'},
+      ]},
+      {id:'m4',name:'Chapter 4 – Geometry',topics:[
+        {id:'m4-t1',label:'4.1 Introduction',type:'theory'},
+        {id:'m4-t2',label:'4.2 Similarity of Triangles',type:'theory'},
+        {id:'m4-t3',label:'4.3 Thales Theorem and Angle Bisector Theorem',type:'theory'},
+        {id:'m4-t4',label:'4.4 Pythagoras Theorem and its Converse',type:'theory'},
+        {id:'m4-t5',label:'4.5 Circles and Tangents',type:'theory'},
+        {id:'m4-t6',label:'4.6 Concurrency Theorems (Centroid, Orthocentre)',type:'theory'},
+        {id:'m4-e1',label:'Exercise 4.1 – Similarity: problems with triangles',type:'exercise'},
+        {id:'m4-e2',label:'Exercise 4.2 – Thales theorem applications',type:'exercise'},
+        {id:'m4-e3',label:'Exercise 4.3 – Pythagoras theorem problems',type:'exercise'},
+        {id:'m4-e4',label:'Exercise 4.4 – Circles and tangents',type:'exercise'},
+        {id:'m4-e5',label:'Exercise 4.5 – Multiple Choice Questions (MCQ)',type:'exercise'},
+        {id:'m4-e6',label:'Unit Exercise 4 – Mixed geometry problems',type:'exercise'},
+      ]},
+      {id:'m5',name:'Chapter 5 – Coordinate Geometry',topics:[
+        {id:'m5-t1',label:'5.1 Introduction',type:'theory'},
+        {id:'m5-t2',label:'5.2 Area of a Triangle (Coordinate method)',type:'theory'},
+        {id:'m5-t3',label:'5.3 Area of a Quadrilateral',type:'theory'},
+        {id:'m5-t4',label:'5.4 Inclination of a Line (Slope)',type:'theory'},
+        {id:'m5-t5',label:'5.5 Equation of a Straight Line',type:'theory'},
+        {id:'m5-t6',label:'5.6 General Form of a Straight Line',type:'theory'},
+        {id:'m5-e1',label:'Exercise 5.1 – Area of triangle/collinearity',type:'exercise'},
+        {id:'m5-e2',label:'Exercise 5.2 – Area of quadrilateral',type:'exercise'},
+        {id:'m5-e3',label:'Exercise 5.3 – Slope of a line',type:'exercise'},
+        {id:'m5-e4',label:'Exercise 5.4 – Equation of straight line',type:'exercise'},
+        {id:'m5-e5',label:'Exercise 5.5 – General form and intercept form',type:'exercise'},
+        {id:'m5-e6',label:'Exercise 5.6 – Multiple Choice Questions (MCQ)',type:'exercise'},
+        {id:'m5-e7',label:'Unit Exercise 5 – Mixed problems',type:'exercise'},
+      ]},
+      {id:'m6',name:'Chapter 6 – Trigonometry',topics:[
+        {id:'m6-t1',label:'6.1 Introduction – Trigonometric ratios recap',type:'theory'},
+        {id:'m6-t2',label:'6.2 Trigonometric Identities',type:'theory'},
+        {id:'m6-t3',label:'6.3 Heights and Distances',type:'theory'},
+        {id:'m6-e1',label:'Exercise 6.1 – Proving trigonometric identities',type:'exercise'},
+        {id:'m6-e2',label:'Exercise 6.2 – Heights and distances word problems',type:'exercise'},
+        {id:'m6-e3',label:'Exercise 6.3 – Multiple Choice Questions (MCQ)',type:'exercise'},
+        {id:'m6-e4',label:'Unit Exercise 6 – Mixed problems',type:'exercise'},
+      ]},
+      {id:'m7',name:'Chapter 7 – Mensuration',topics:[
+        {id:'m7-t1',label:'7.1 Introduction',type:'theory'},
+        {id:'m7-t2',label:'7.2 Surface Area of combined solids',type:'theory'},
+        {id:'m7-t3',label:'7.3 Volume of combined solids',type:'theory'},
+        {id:'m7-t4',label:'7.4 Volume and Surface Area of Combined Solids',type:'theory'},
+        {id:'m7-t5',label:'7.5 Conversion of Solids (no change in volume)',type:'theory'},
+        {id:'m7-e1',label:'Exercise 7.1 – Surface area problems',type:'exercise'},
+        {id:'m7-e2',label:'Exercise 7.2 – Volume problems',type:'exercise'},
+        {id:'m7-e3',label:'Exercise 7.3 – Combined solids',type:'exercise'},
+        {id:'m7-e4',label:'Exercise 7.4 – Conversion of solids',type:'exercise'},
+        {id:'m7-e5',label:'Exercise 7.5 – Multiple Choice Questions (MCQ)',type:'exercise'},
+        {id:'m7-e6',label:'Unit Exercise 7 – Mixed problems',type:'exercise'},
+      ]},
+      {id:'m8',name:'Chapter 8 – Statistics and Probability',topics:[
+        {id:'m8-t1',label:'8.1 Introduction',type:'theory'},
+        {id:'m8-t2',label:'8.2 Measures of Dispersion (Range, Mean Deviation, SD)',type:'theory'},
+        {id:'m8-t3',label:'8.3 Coefficient of Variation',type:'theory'},
+        {id:'m8-t4',label:'8.4 Probability – Classical definition',type:'theory'},
+        {id:'m8-t5',label:'8.5 Algebra of Events',type:'theory'},
+        {id:'m8-t6',label:'8.6 Addition Theorem of Probability',type:'theory'},
+        {id:'m8-e1',label:'Exercise 8.1 – Mean Deviation problems',type:'exercise'},
+        {id:'m8-e2',label:'Exercise 8.2 – Standard Deviation problems',type:'exercise'},
+        {id:'m8-e3',label:'Exercise 8.3 – Coefficient of Variation',type:'exercise'},
+        {id:'m8-e4',label:'Exercise 8.4 – Probability problems',type:'exercise'},
+        {id:'m8-e5',label:'Exercise 8.5 – Addition theorem applications',type:'exercise'},
+        {id:'m8-e6',label:'Exercise 8.6 – Multiple Choice Questions (MCQ)',type:'exercise'},
+        {id:'m8-e7',label:'Unit Exercise 8 – Mixed problems',type:'exercise'},
+      ]},
+    ]
+  },
+
+  science:{
+    name:'Science',color:'#fb923c',icon:'⚗',
+    chapters:[
+      {id:'sc1',name:'Unit 1 – Laws of Motion',topics:[
+        {id:'sc1-t1',label:'Theory: Newton\'s Laws, Inertia, Momentum',type:'theory'},
+        {id:'sc1-t2',label:'Theory: Moments, Couple, Centre of Mass',type:'theory'},
+        {id:'sc1-t3',label:'Theory: Gravitation, Universal Law, g variations',type:'theory'},
+        {id:'sc1-a1',label:'Activity: Experiment on Newton\'s third law',type:'activity'},
+        {id:'sc1-e1',label:'I. Choose the correct answer (10 MCQs)',type:'exercise'},
+        {id:'sc1-e2',label:'II. Fill in the blanks',type:'exercise'},
+        {id:'sc1-e3',label:'III. State True or False; correct the false statements',type:'exercise'},
+        {id:'sc1-e4',label:'IV. Match the following (Newton\'s laws – applications)',type:'exercise'},
+        {id:'sc1-e5',label:'V. Assertion & Reasoning',type:'exercise'},
+        {id:'sc1-e6',label:'VI. Answer briefly (short answer questions)',type:'exercise'},
+        {id:'sc1-e7',label:'VII. Solve the given problems (numerical)',type:'exercise'},
+        {id:'sc1-e8',label:'VIII. Answer in detail (long answer)',type:'exercise'},
+      ]},
+      {id:'sc2',name:'Unit 2 – Optics',topics:[
+        {id:'sc2-t1',label:'Theory: Reflection – Laws, Mirrors, Image formation',type:'theory'},
+        {id:'sc2-t2',label:'Theory: Refraction – Snell\'s Law, Total Internal Reflection',type:'theory'},
+        {id:'sc2-t3',label:'Theory: Lenses – Convex, Concave, Lens formula',type:'theory'},
+        {id:'sc2-t4',label:'Theory: Human Eye, Defects of Vision, Optical Instruments',type:'theory'},
+        {id:'sc2-a1',label:'Activity: Ray diagrams',type:'activity'},
+        {id:'sc2-e1',label:'I. Choose the correct answer',type:'exercise'},
+        {id:'sc2-e2',label:'II. Fill in the blanks',type:'exercise'},
+        {id:'sc2-e3',label:'III. True or False',type:'exercise'},
+        {id:'sc2-e4',label:'IV. Match the following',type:'exercise'},
+        {id:'sc2-e5',label:'V. Assertion & Reasoning',type:'exercise'},
+        {id:'sc2-e6',label:'VI. Answer briefly',type:'exercise'},
+        {id:'sc2-e7',label:'VII. Numerical problems',type:'exercise'},
+        {id:'sc2-e8',label:'VIII. Answer in detail',type:'exercise'},
+      ]},
+      {id:'sc3',name:'Unit 3 – Thermal Physics',topics:[
+        {id:'sc3-t1',label:'Theory: Heat, Temperature, Thermal Expansion',type:'theory'},
+        {id:'sc3-t2',label:'Theory: Calorimetry, Specific Heat Capacity',type:'theory'},
+        {id:'sc3-t3',label:'Theory: Change of State – Latent Heat',type:'theory'},
+        {id:'sc3-a1',label:'Activity: Thermal expansion demonstration',type:'activity'},
+        {id:'sc3-e1',label:'I. Choose the correct answer',type:'exercise'},
+        {id:'sc3-e2',label:'II. Fill in the blanks',type:'exercise'},
+        {id:'sc3-e3',label:'III. True or False',type:'exercise'},
+        {id:'sc3-e4',label:'IV. Match the following',type:'exercise'},
+        {id:'sc3-e5',label:'V. Answer briefly',type:'exercise'},
+        {id:'sc3-e6',label:'VI. Numerical problems',type:'exercise'},
+        {id:'sc3-e7',label:'VII. Answer in detail',type:'exercise'},
+      ]},
+      {id:'sc4',name:'Unit 4 – Electricity',topics:[
+        {id:'sc4-t1',label:'Theory: Electric Charge, Ohm\'s Law, Resistance',type:'theory'},
+        {id:'sc4-t2',label:'Theory: Combination of Resistances (Series/Parallel)',type:'theory'},
+        {id:'sc4-t3',label:'Theory: Domestic Electrical Circuits, Safety',type:'theory'},
+        {id:'sc4-a1',label:'Activity: Circuit building with ammeter/voltmeter',type:'activity'},
+        {id:'sc4-e1',label:'I. Choose the correct answer',type:'exercise'},
+        {id:'sc4-e2',label:'II. Fill in the blanks',type:'exercise'},
+        {id:'sc4-e3',label:'III. True or False',type:'exercise'},
+        {id:'sc4-e4',label:'IV. Match the following',type:'exercise'},
+        {id:'sc4-e5',label:'V. Assertion & Reasoning',type:'exercise'},
+        {id:'sc4-e6',label:'VI. Answer briefly',type:'exercise'},
+        {id:'sc4-e7',label:'VII. Numerical problems',type:'exercise'},
+        {id:'sc4-e8',label:'VIII. Answer in detail',type:'exercise'},
+      ]},
+      {id:'sc5',name:'Unit 5 – Acoustics',topics:[
+        {id:'sc5-t1',label:'Theory: Sound – Production, Propagation, Characteristics',type:'theory'},
+        {id:'sc5-t2',label:'Theory: Reflection of Sound, Echo, Reverberation',type:'theory'},
+        {id:'sc5-t3',label:'Theory: Doppler Effect, Applications of Sound',type:'theory'},
+        {id:'sc5-e1',label:'I. Choose the correct answer',type:'exercise'},
+        {id:'sc5-e2',label:'II. Fill in the blanks',type:'exercise'},
+        {id:'sc5-e3',label:'III. True or False',type:'exercise'},
+        {id:'sc5-e4',label:'IV. Match the following',type:'exercise'},
+        {id:'sc5-e5',label:'V. Answer briefly',type:'exercise'},
+        {id:'sc5-e6',label:'VI. Numerical problems',type:'exercise'},
+        {id:'sc5-e7',label:'VII. Answer in detail',type:'exercise'},
+      ]},
+      {id:'sc6',name:'Unit 6 – Nuclear Physics',topics:[
+        {id:'sc6-t1',label:'Theory: Nucleus, Radioactivity, Types of Radiation',type:'theory'},
+        {id:'sc6-t2',label:'Theory: Nuclear Fission, Fusion, Chain Reaction',type:'theory'},
+        {id:'sc6-t3',label:'Theory: Uses and Hazards of Nuclear Energy',type:'theory'},
+        {id:'sc6-e1',label:'I. Choose the correct answer',type:'exercise'},
+        {id:'sc6-e2',label:'II. Fill in the blanks',type:'exercise'},
+        {id:'sc6-e3',label:'III. True or False',type:'exercise'},
+        {id:'sc6-e4',label:'IV. Match the following',type:'exercise'},
+        {id:'sc6-e5',label:'V. Answer briefly',type:'exercise'},
+        {id:'sc6-e6',label:'VI. Answer in detail',type:'exercise'},
+      ]},
+      {id:'sc7',name:'Unit 7 – Atoms and Molecules',topics:[
+        {id:'sc7-t1',label:'Theory: Laws of Chemical Combination, Atomic Theory',type:'theory'},
+        {id:'sc7-t2',label:'Theory: Mole Concept, Molar Mass, Avogadro\'s Number',type:'theory'},
+        {id:'sc7-t3',label:'Theory: Chemical Formulae, Empirical and Molecular Formula',type:'theory'},
+        {id:'sc7-e1',label:'I. Choose the correct answer',type:'exercise'},
+        {id:'sc7-e2',label:'II. Fill in the blanks',type:'exercise'},
+        {id:'sc7-e3',label:'III. True or False',type:'exercise'},
+        {id:'sc7-e4',label:'IV. Match the following',type:'exercise'},
+        {id:'sc7-e5',label:'V. Answer briefly',type:'exercise'},
+        {id:'sc7-e6',label:'VI. Numerical problems',type:'exercise'},
+        {id:'sc7-e7',label:'VII. Answer in detail',type:'exercise'},
+      ]},
+      {id:'sc8',name:'Unit 8 – Periodic Classification of Elements',topics:[
+        {id:'sc8-t1',label:'Theory: Dobereiner\'s Triads, Newlands, Mendeleev',type:'theory'},
+        {id:'sc8-t2',label:'Theory: Modern Periodic Table, Periods and Groups',type:'theory'},
+        {id:'sc8-t3',label:'Theory: Periodic Trends – Atomic radius, IE, EN',type:'theory'},
+        {id:'sc8-a1',label:'Activity: Periodic Trends chart',type:'activity'},
+        {id:'sc8-e1',label:'I. Choose the correct answer',type:'exercise'},
+        {id:'sc8-e2',label:'II. Fill in the blanks',type:'exercise'},
+        {id:'sc8-e3',label:'III. True or False',type:'exercise'},
+        {id:'sc8-e4',label:'IV. Match the following',type:'exercise'},
+        {id:'sc8-e5',label:'V. Answer briefly',type:'exercise'},
+        {id:'sc8-e6',label:'VI. Short answer questions',type:'exercise'},
+        {id:'sc8-e7',label:'VII. Long answer questions',type:'exercise'},
+      ]},
+      {id:'sc9',name:'Unit 9 – Solutions',topics:[
+        {id:'sc9-t1',label:'Theory: Types of Solutions, Solubility, Concentration',type:'theory'},
+        {id:'sc9-t2',label:'Theory: Colloidal Solutions, True Solutions, Suspensions',type:'theory'},
+        {id:'sc9-t3',label:'Theory: Hydration, Hydrolysis, Ionisation',type:'theory'},
+        {id:'sc9-e1',label:'I. Choose the correct answer',type:'exercise'},
+        {id:'sc9-e2',label:'II. Fill in the blanks',type:'exercise'},
+        {id:'sc9-e3',label:'III. True or False',type:'exercise'},
+        {id:'sc9-e4',label:'IV. Match the following',type:'exercise'},
+        {id:'sc9-e5',label:'V. Answer briefly',type:'exercise'},
+        {id:'sc9-e6',label:'VI. Answer in detail',type:'exercise'},
+      ]},
+      {id:'sc10',name:'Unit 10 – Types of Chemical Reactions',topics:[
+        {id:'sc10-t1',label:'Theory: Combination, Decomposition, Displacement',type:'theory'},
+        {id:'sc10-t2',label:'Theory: Double Displacement, Oxidation-Reduction',type:'theory'},
+        {id:'sc10-t3',label:'Theory: Exothermic and Endothermic Reactions',type:'theory'},
+        {id:'sc10-a1',label:'Activity: Chemical reaction demonstrations',type:'activity'},
+        {id:'sc10-e1',label:'I. Choose the correct answer',type:'exercise'},
+        {id:'sc10-e2',label:'II. Fill in the blanks',type:'exercise'},
+        {id:'sc10-e3',label:'III. True or False',type:'exercise'},
+        {id:'sc10-e4',label:'IV. Match the following',type:'exercise'},
+        {id:'sc10-e5',label:'V. Answer briefly',type:'exercise'},
+        {id:'sc10-e6',label:'VI. Answer in detail',type:'exercise'},
+      ]},
+      {id:'sc11',name:'Unit 11 – Carbon and its Compounds',topics:[
+        {id:'sc11-t1',label:'Theory: Covalent Bonding, Carbon properties, Allotropes',type:'theory'},
+        {id:'sc11-t2',label:'Theory: Hydrocarbons – Alkanes, Alkenes, Alkynes',type:'theory'},
+        {id:'sc11-t3',label:'Theory: Functional Groups, Ethanol, Ethanoic Acid',type:'theory'},
+        {id:'sc11-a1',label:'Activity: Ball and stick models',type:'activity'},
+        {id:'sc11-e1',label:'I. Choose the correct answer',type:'exercise'},
+        {id:'sc11-e2',label:'II. Fill in the blanks',type:'exercise'},
+        {id:'sc11-e3',label:'III. True or False',type:'exercise'},
+        {id:'sc11-e4',label:'IV. Match the following',type:'exercise'},
+        {id:'sc11-e5',label:'V. Answer briefly',type:'exercise'},
+        {id:'sc11-e6',label:'VI. Answer in detail',type:'exercise'},
+        {id:'sc11-e7',label:'VII. Higher Order Thinking Skills (HOTS)',type:'exercise'},
+      ]},
+      {id:'sc12',name:'Unit 12 – Plant Anatomy and Physiology',topics:[
+        {id:'sc12-t1',label:'Theory: Meristematic and Permanent Tissues',type:'theory'},
+        {id:'sc12-t2',label:'Theory: Photosynthesis – Process, Factors',type:'theory'},
+        {id:'sc12-t3',label:'Theory: Transpiration, Respiration, Excretion in Plants',type:'theory'},
+        {id:'sc12-a1',label:'Activity: Leaf anatomy diagrams, starch test',type:'activity'},
+        {id:'sc12-e1',label:'I. Choose the correct answer',type:'exercise'},
+        {id:'sc12-e2',label:'II. Fill in the blanks',type:'exercise'},
+        {id:'sc12-e3',label:'III. True or False',type:'exercise'},
+        {id:'sc12-e4',label:'IV. Match the following',type:'exercise'},
+        {id:'sc12-e5',label:'V. Answer briefly',type:'exercise'},
+        {id:'sc12-e6',label:'VI. Answer in detail',type:'exercise'},
+        {id:'sc12-e7',label:'VII. Higher Order Thinking Skills (HOTS)',type:'exercise'},
+      ]},
+      {id:'sc13',name:'Unit 13 – Structural Organisation of Animals',topics:[
+        {id:'sc13-t1',label:'Theory: Epithelial, Connective, Muscular, Nervous Tissues',type:'theory'},
+        {id:'sc13-e1',label:'I. Choose the correct answer',type:'exercise'},
+        {id:'sc13-e2',label:'II. Fill in the blanks',type:'exercise'},
+        {id:'sc13-e3',label:'III. True or False',type:'exercise'},
+        {id:'sc13-e4',label:'IV. Match the following',type:'exercise'},
+        {id:'sc13-e5',label:'V. Answer briefly',type:'exercise'},
+        {id:'sc13-e6',label:'VI. Answer in detail',type:'exercise'},
+      ]},
+      {id:'sc14',name:'Unit 14 – Transportation in Plants and Circulation in Animals',topics:[
+        {id:'sc14-t1',label:'Theory: Xylem, Phloem, Transpiration, Ascent of Sap',type:'theory'},
+        {id:'sc14-t2',label:'Theory: Blood, Blood Groups, Clotting, Heart',type:'theory'},
+        {id:'sc14-t3',label:'Theory: Lymphatic System, Circulatory Disorders',type:'theory'},
+        {id:'sc14-e1',label:'I. Choose the correct answer',type:'exercise'},
+        {id:'sc14-e2',label:'II. Fill in the blanks',type:'exercise'},
+        {id:'sc14-e3',label:'III. True or False',type:'exercise'},
+        {id:'sc14-e4',label:'IV. Match the following',type:'exercise'},
+        {id:'sc14-e5',label:'V. Answer briefly',type:'exercise'},
+        {id:'sc14-e6',label:'VI. Answer in detail',type:'exercise'},
+        {id:'sc14-e7',label:'VII. Higher Order Thinking Skills (HOTS)',type:'exercise'},
+      ]},
+      {id:'sc15',name:'Unit 15 – Nervous System',topics:[
+        {id:'sc15-t1',label:'Theory: Neuron Structure, Types of Neurons',type:'theory'},
+        {id:'sc15-t2',label:'Theory: Central Nervous System – Brain, Spinal Cord',type:'theory'},
+        {id:'sc15-t3',label:'Theory: Reflex Arc, Sense Organs',type:'theory'},
+        {id:'sc15-e1',label:'I. Choose the correct answer',type:'exercise'},
+        {id:'sc15-e2',label:'II. Fill in the blanks',type:'exercise'},
+        {id:'sc15-e3',label:'III. True or False',type:'exercise'},
+        {id:'sc15-e4',label:'IV. Match the following',type:'exercise'},
+        {id:'sc15-e5',label:'V. Answer briefly',type:'exercise'},
+        {id:'sc15-e6',label:'VI. Answer in detail',type:'exercise'},
+      ]},
+      {id:'sc16',name:'Unit 16 – Plant and Animal Hormones',topics:[
+        {id:'sc16-t1',label:'Theory: Phytohormones – Auxin, Gibberellin, Cytokinin',type:'theory'},
+        {id:'sc16-t2',label:'Theory: Endocrine Glands, Animal Hormones',type:'theory'},
+        {id:'sc16-e1',label:'I. Choose the correct answer',type:'exercise'},
+        {id:'sc16-e2',label:'II. Fill in the blanks',type:'exercise'},
+        {id:'sc16-e3',label:'III. True or False',type:'exercise'},
+        {id:'sc16-e4',label:'IV. Match the following',type:'exercise'},
+        {id:'sc16-e5',label:'V. Answer briefly',type:'exercise'},
+        {id:'sc16-e6',label:'VI. Answer in detail',type:'exercise'},
+      ]},
+      {id:'sc17',name:'Unit 17 – Reproduction in Plants and Animals',topics:[
+        {id:'sc17-t1',label:'Theory: Asexual and Sexual Reproduction in Plants',type:'theory'},
+        {id:'sc17-t2',label:'Theory: Human Reproductive System, Fertilisation',type:'theory'},
+        {id:'sc17-t3',label:'Theory: Reproductive Health, STDs',type:'theory'},
+        {id:'sc17-e1',label:'I. Choose the correct answer',type:'exercise'},
+        {id:'sc17-e2',label:'II. Fill in the blanks',type:'exercise'},
+        {id:'sc17-e3',label:'III. True or False',type:'exercise'},
+        {id:'sc17-e4',label:'IV. Match the following',type:'exercise'},
+        {id:'sc17-e5',label:'V. Answer briefly',type:'exercise'},
+        {id:'sc17-e6',label:'VI. Answer in detail',type:'exercise'},
+        {id:'sc17-e7',label:'VII. Higher Order Thinking Skills (HOTS)',type:'exercise'},
+      ]},
+      {id:'sc18',name:'Unit 18 – Genetics',topics:[
+        {id:'sc18-t1',label:'Theory: Mendel\'s Experiments, Laws of Inheritance',type:'theory'},
+        {id:'sc18-t2',label:'Theory: Chromosomes, DNA, Genes',type:'theory'},
+        {id:'sc18-t3',label:'Theory: Sex Determination, Mutations',type:'theory'},
+        {id:'sc18-a1',label:'Activity: Punnett Square practice',type:'activity'},
+        {id:'sc18-e1',label:'I. Choose the correct answer',type:'exercise'},
+        {id:'sc18-e2',label:'II. Fill in the blanks',type:'exercise'},
+        {id:'sc18-e3',label:'III. True or False',type:'exercise'},
+        {id:'sc18-e4',label:'IV. Match the following',type:'exercise'},
+        {id:'sc18-e5',label:'V. Answer briefly',type:'exercise'},
+        {id:'sc18-e6',label:'VI. Answer in detail',type:'exercise'},
+        {id:'sc18-e7',label:'VII. Higher Order Thinking Skills (HOTS)',type:'exercise'},
+      ]},
+      {id:'sc19',name:'Unit 19 – Origin and Evolution of Life',topics:[
+        {id:'sc19-t1',label:'Theory: Origin of Life – Oparin-Haldane, Miller-Urey experiment',type:'theory'},
+        {id:'sc19-t2',label:'Theory: Theories of Evolution – Lamarck, Darwin',type:'theory'},
+        {id:'sc19-t3',label:'Theory: Evidences of Evolution, Speciation',type:'theory'},
+        {id:'sc19-e1',label:'I. Choose the correct answer',type:'exercise'},
+        {id:'sc19-e2',label:'II. Fill in the blanks',type:'exercise'},
+        {id:'sc19-e3',label:'III. True or False',type:'exercise'},
+        {id:'sc19-e4',label:'IV. Match the following',type:'exercise'},
+        {id:'sc19-e5',label:'V. Answer briefly',type:'exercise'},
+        {id:'sc19-e6',label:'VI. Answer in detail',type:'exercise'},
+      ]},
+      {id:'sc20',name:'Unit 20 – Breeding and Biotechnology',topics:[
+        {id:'sc20-t1',label:'Theory: Conventional Breeding, Hybridisation',type:'theory'},
+        {id:'sc20-t2',label:'Theory: Biotechnology – Recombinant DNA, GM Crops',type:'theory'},
+        {id:'sc20-e1',label:'I. Choose the correct answer',type:'exercise'},
+        {id:'sc20-e2',label:'II. Fill in the blanks',type:'exercise'},
+        {id:'sc20-e3',label:'III. True or False',type:'exercise'},
+        {id:'sc20-e4',label:'IV. Match the following',type:'exercise'},
+        {id:'sc20-e5',label:'V. Answer briefly',type:'exercise'},
+        {id:'sc20-e6',label:'VI. Answer in detail',type:'exercise'},
+      ]},
+      {id:'sc21',name:'Unit 21 – Health and Diseases',topics:[
+        {id:'sc21-t1',label:'Theory: Communicable Diseases – Bacterial, Viral, Parasitic',type:'theory'},
+        {id:'sc21-t2',label:'Theory: Non-Communicable Diseases, Lifestyle Diseases',type:'theory'},
+        {id:'sc21-t3',label:'Theory: Immunity – Innate and Acquired; Vaccines',type:'theory'},
+        {id:'sc21-e1',label:'I. Choose the correct answer',type:'exercise'},
+        {id:'sc21-e2',label:'II. Fill in the blanks',type:'exercise'},
+        {id:'sc21-e3',label:'III. True or False',type:'exercise'},
+        {id:'sc21-e4',label:'IV. Match the following',type:'exercise'},
+        {id:'sc21-e5',label:'V. Answer briefly',type:'exercise'},
+        {id:'sc21-e6',label:'VI. Answer in detail',type:'exercise'},
+        {id:'sc21-e7',label:'VII. Higher Order Thinking Skills (HOTS)',type:'exercise'},
+      ]},
+      {id:'sc22',name:'Unit 22 – Environmental Management',topics:[
+        {id:'sc22-t1',label:'Theory: Ecosystem – Components, Food Chain/Web',type:'theory'},
+        {id:'sc22-t2',label:'Theory: Environmental Pollution – Air, Water, Soil',type:'theory'},
+        {id:'sc22-t3',label:'Theory: Conservation, Biodiversity, Wildlife Protection',type:'theory'},
+        {id:'sc22-a1',label:'Activity: Eco-audit; poster making',type:'activity'},
+        {id:'sc22-e1',label:'I. Choose the correct answer',type:'exercise'},
+        {id:'sc22-e2',label:'II. Fill in the blanks',type:'exercise'},
+        {id:'sc22-e3',label:'III. True or False',type:'exercise'},
+        {id:'sc22-e4',label:'IV. Match the following',type:'exercise'},
+        {id:'sc22-e5',label:'V. Answer briefly',type:'exercise'},
+        {id:'sc22-e6',label:'VI. Answer in detail',type:'exercise'},
+      ]},
+    ]
+  },
+
+  social:{
+    name:'Social Science',color:'#a78bfa',icon:'🌍',
+    chapters:[
+      // ─── HISTORY ───
+      {id:'ss-h1',name:'History 1 – Outbreak of World War I and Its Aftermath',topics:[
+        {id:'ssh1-t1',label:'Theory: Causes of WWI – Nationalism, Imperialism, Alliance system',type:'theory'},
+        {id:'ssh1-t2',label:'Theory: Course of the War – Major battles, Eastern/Western Front',type:'theory'},
+        {id:'ssh1-t3',label:'Theory: Russian Revolution and its impact',type:'theory'},
+        {id:'ssh1-t4',label:'Theory: End of War – Armistice, Treaty of Versailles',type:'theory'},
+        {id:'ssh1-t5',label:'Theory: League of Nations – Structure, Objectives, Failure',type:'theory'},
+        {id:'ssh1-e1',label:'I. Choose the correct answer',type:'exercise'},
+        {id:'ssh1-e2',label:'II. Fill in the blanks',type:'exercise'},
+        {id:'ssh1-e3',label:'III. Choose the correct statement',type:'exercise'},
+        {id:'ssh1-e4',label:'IV. Match the following',type:'exercise'},
+        {id:'ssh1-e5',label:'V. Answer briefly (short answer)',type:'exercise'},
+        {id:'ssh1-e6',label:'VI. Answer the following in detail (long answer)',type:'exercise'},
+        {id:'ssh1-e7',label:'VII. Activity (Mark countries on world map)',type:'activity'},
+        {id:'ssh1-e8',label:'VIII. Map Work – Mark places of WWI significance',type:'exercise'},
+      ]},
+      {id:'ss-h2',name:'History 2 – The World between Two World Wars',topics:[
+        {id:'ssh2-t1',label:'Theory: Rise of Fascism in Italy and Nazism in Germany',type:'theory'},
+        {id:'ssh2-t2',label:'Theory: Great Depression; League of Nations failures',type:'theory'},
+        {id:'ssh2-t3',label:'Theory: Anti-Colonial Movements in Asia and Africa',type:'theory'},
+        {id:'ssh2-e1',label:'I. Choose the correct answer',type:'exercise'},
+        {id:'ssh2-e2',label:'II. Fill in the blanks',type:'exercise'},
+        {id:'ssh2-e3',label:'III. Choose the correct statement',type:'exercise'},
+        {id:'ssh2-e4',label:'IV. Match the following',type:'exercise'},
+        {id:'ssh2-e5',label:'V. Answer briefly',type:'exercise'},
+        {id:'ssh2-e6',label:'VI. Answer in detail',type:'exercise'},
+        {id:'ssh2-e7',label:'VII. Activity',type:'activity'},
+      ]},
+      {id:'ss-h3',name:'History 3 – World War II',topics:[
+        {id:'ssh3-t1',label:'Theory: Causes, course of WWII, major battles',type:'theory'},
+        {id:'ssh3-t2',label:'Theory: Holocaust, Atomic bombing, End of War',type:'theory'},
+        {id:'ssh3-e1',label:'I. Choose the correct answer',type:'exercise'},
+        {id:'ssh3-e2',label:'II. Fill in the blanks',type:'exercise'},
+        {id:'ssh3-e3',label:'III. Choose the correct statement',type:'exercise'},
+        {id:'ssh3-e4',label:'IV. Match the following',type:'exercise'},
+        {id:'ssh3-e5',label:'V. Answer briefly',type:'exercise'},
+        {id:'ssh3-e6',label:'VI. Answer in detail',type:'exercise'},
+        {id:'ssh3-e7',label:'VII. Map Work',type:'exercise'},
+      ]},
+      {id:'ss-h4',name:'History 4 – The World after World War II',topics:[
+        {id:'ssh4-t1',label:'Theory: Cold War, Formation of UNO, Decolonisation',type:'theory'},
+        {id:'ssh4-t2',label:'Theory: Korean War, Vietnam War, Non-Aligned Movement',type:'theory'},
+        {id:'ssh4-e1',label:'I. Choose the correct answer',type:'exercise'},
+        {id:'ssh4-e2',label:'II. Fill in the blanks',type:'exercise'},
+        {id:'ssh4-e3',label:'III. Choose the correct statement',type:'exercise'},
+        {id:'ssh4-e4',label:'IV. Match the following',type:'exercise'},
+        {id:'ssh4-e5',label:'V. Answer briefly',type:'exercise'},
+        {id:'ssh4-e6',label:'VI. Answer in detail',type:'exercise'},
+      ]},
+      {id:'ss-h5',name:'History 5 – Social and Religious Reform Movements',topics:[
+        {id:'ssh5-t1',label:'Theory: Brahmo Samaj, Arya Samaj, Prarthana Samaj',type:'theory'},
+        {id:'ssh5-t2',label:'Theory: Reform movements in Tamil Nadu – Periyar, Iyothee Thass',type:'theory'},
+        {id:'ssh5-e1',label:'I. Choose the correct answer',type:'exercise'},
+        {id:'ssh5-e2',label:'II. Fill in the blanks',type:'exercise'},
+        {id:'ssh5-e3',label:'III. Choose the correct statement',type:'exercise'},
+        {id:'ssh5-e4',label:'IV. Match the following',type:'exercise'},
+        {id:'ssh5-e5',label:'V. Answer briefly',type:'exercise'},
+        {id:'ssh5-e6',label:'VI. Answer in detail',type:'exercise'},
+      ]},
+      {id:'ss-h6',name:'History 6 – Early Revolts against British Rule in Tamil Nadu',topics:[
+        {id:'ssh6-t1',label:'Theory: Velu Nachiyar, Kattabomman, Maruthu Brothers',type:'theory'},
+        {id:'ssh6-t2',label:'Theory: Dheeran Chinnamalai, Kerala Varma Pazhassi Raja',type:'theory'},
+        {id:'ssh6-e1',label:'I. Choose the correct answer',type:'exercise'},
+        {id:'ssh6-e2',label:'II. Fill in the blanks',type:'exercise'},
+        {id:'ssh6-e3',label:'III. Choose the correct statement',type:'exercise'},
+        {id:'ssh6-e4',label:'IV. Match the following',type:'exercise'},
+        {id:'ssh6-e5',label:'V. Answer briefly',type:'exercise'},
+        {id:'ssh6-e6',label:'VI. Answer in detail',type:'exercise'},
+      ]},
+      {id:'ss-h7',name:'History 7 – Anti-Colonial Movements and Birth of Nationalism',topics:[
+        {id:'ssh7-t1',label:'Theory: 1857 revolt, Formation of Indian National Congress',type:'theory'},
+        {id:'ssh7-t2',label:'Theory: Partition of Bengal, Swadeshi Movement',type:'theory'},
+        {id:'ssh7-e1',label:'I. Choose the correct answer',type:'exercise'},
+        {id:'ssh7-e2',label:'II. Fill in the blanks',type:'exercise'},
+        {id:'ssh7-e3',label:'III. Choose the correct statement',type:'exercise'},
+        {id:'ssh7-e4',label:'IV. Match the following',type:'exercise'},
+        {id:'ssh7-e5',label:'V. Answer briefly',type:'exercise'},
+        {id:'ssh7-e6',label:'VI. Answer in detail',type:'exercise'},
+      ]},
+      {id:'ss-h8',name:'History 8 – Nationalism: Gandhian Phase',topics:[
+        {id:'ssh8-t1',label:'Theory: Gandhi\'s entry, Champaran, Kheda, Non-Cooperation',type:'theory'},
+        {id:'ssh8-t2',label:'Theory: Civil Disobedience, Round Table, Quit India',type:'theory'},
+        {id:'ssh8-e1',label:'I. Choose the correct answer',type:'exercise'},
+        {id:'ssh8-e2',label:'II. Fill in the blanks',type:'exercise'},
+        {id:'ssh8-e3',label:'III. Choose the correct statement',type:'exercise'},
+        {id:'ssh8-e4',label:'IV. Match the following',type:'exercise'},
+        {id:'ssh8-e5',label:'V. Answer briefly',type:'exercise'},
+        {id:'ssh8-e6',label:'VI. Answer in detail',type:'exercise'},
+      ]},
+      {id:'ss-h9',name:'History 9 – Freedom Struggle in Tamil Nadu',topics:[
+        {id:'ssh9-t1',label:'Theory: Vaikom Satyagraha, Vedaranyam Salt March',type:'theory'},
+        {id:'ssh9-t2',label:'Theory: Role of Tamil Nadu leaders in Freedom movement',type:'theory'},
+        {id:'ssh9-e1',label:'I. Choose the correct answer',type:'exercise'},
+        {id:'ssh9-e2',label:'II. Fill in the blanks',type:'exercise'},
+        {id:'ssh9-e3',label:'III. Choose the correct statement',type:'exercise'},
+        {id:'ssh9-e4',label:'IV. Match the following',type:'exercise'},
+        {id:'ssh9-e5',label:'V. Answer briefly',type:'exercise'},
+        {id:'ssh9-e6',label:'VI. Answer in detail',type:'exercise'},
+      ]},
+      {id:'ss-h10',name:'History 10 – Social Transformation in Tamil Nadu',topics:[
+        {id:'ssh10-t1',label:'Theory: Temple Entry, Anti-Caste Movements, Self-Respect',type:'theory'},
+        {id:'ssh10-t2',label:'Theory: Role of Ambedkar, Periyar; Women\'s education',type:'theory'},
+        {id:'ssh10-e1',label:'I. Choose the correct answer',type:'exercise'},
+        {id:'ssh10-e2',label:'II. Fill in the blanks',type:'exercise'},
+        {id:'ssh10-e3',label:'III. Choose the correct statement',type:'exercise'},
+        {id:'ssh10-e4',label:'IV. Match the following',type:'exercise'},
+        {id:'ssh10-e5',label:'V. Answer briefly',type:'exercise'},
+        {id:'ssh10-e6',label:'VI. Answer in detail',type:'exercise'},
+      ]},
+      // ─── GEOGRAPHY ───
+      {id:'ss-g1',name:'Geography 1 – India: Location, Relief and Drainage',topics:[
+        {id:'ssg1-t1',label:'Theory: Location, Latitudes/Longitudes, Neighbours',type:'theory'},
+        {id:'ssg1-t2',label:'Theory: Physical Divisions – Himalayas, Plains, Plateaus',type:'theory'},
+        {id:'ssg1-t3',label:'Theory: River Systems – Himalayan and Peninsular rivers',type:'theory'},
+        {id:'ssg1-e1',label:'I. Choose the correct answer',type:'exercise'},
+        {id:'ssg1-e2',label:'II. Fill in the blanks',type:'exercise'},
+        {id:'ssg1-e3',label:'III. Choose the correct statement',type:'exercise'},
+        {id:'ssg1-e4',label:'IV. Match the following',type:'exercise'},
+        {id:'ssg1-e5',label:'V. Answer briefly',type:'exercise'},
+        {id:'ssg1-e6',label:'VI. Answer in detail',type:'exercise'},
+        {id:'ssg1-e7',label:'VII. Map Work – Mark rivers, peaks, physical features',type:'exercise'},
+      ]},
+      {id:'ss-g2',name:'Geography 2 – Climate and Natural Vegetation of India',topics:[
+        {id:'ssg2-t1',label:'Theory: Monsoon – Mechanism, Onset, Retreating Monsoon',type:'theory'},
+        {id:'ssg2-t2',label:'Theory: Climate Regions, Natural Vegetation Types',type:'theory'},
+        {id:'ssg2-e1',label:'I. Choose the correct answer',type:'exercise'},
+        {id:'ssg2-e2',label:'II. Fill in the blanks',type:'exercise'},
+        {id:'ssg2-e3',label:'III. Choose the correct statement',type:'exercise'},
+        {id:'ssg2-e4',label:'IV. Match the following',type:'exercise'},
+        {id:'ssg2-e5',label:'V. Answer briefly',type:'exercise'},
+        {id:'ssg2-e6',label:'VI. Answer in detail',type:'exercise'},
+        {id:'ssg2-e7',label:'VII. Map Work – Mark climatic zones and vegetation',type:'exercise'},
+      ]},
+      {id:'ss-g3',name:'Geography 3 – India: Agriculture',topics:[
+        {id:'ssg3-t1',label:'Theory: Types of farming, Cropping patterns, Seasons',type:'theory'},
+        {id:'ssg3-t2',label:'Theory: Major crops – Rice, Wheat, Cotton, Sugarcane',type:'theory'},
+        {id:'ssg3-t3',label:'Theory: Green Revolution, Irrigation methods',type:'theory'},
+        {id:'ssg3-e1',label:'I. Choose the correct answer',type:'exercise'},
+        {id:'ssg3-e2',label:'II. Fill in the blanks',type:'exercise'},
+        {id:'ssg3-e3',label:'III. Choose the correct statement',type:'exercise'},
+        {id:'ssg3-e4',label:'IV. Match the following',type:'exercise'},
+        {id:'ssg3-e5',label:'V. Answer briefly',type:'exercise'},
+        {id:'ssg3-e6',label:'VI. Answer in detail',type:'exercise'},
+        {id:'ssg3-e7',label:'VII. Map Work – Agricultural regions of India',type:'exercise'},
+      ]},
+      {id:'ss-g4',name:'Geography 4 – India: Resources and Industries',topics:[
+        {id:'ssg4-t1',label:'Theory: Mineral Resources – Iron ore, Coal, Petroleum',type:'theory'},
+        {id:'ssg4-t2',label:'Theory: Industries – Iron & Steel, Textile, IT',type:'theory'},
+        {id:'ssg4-e1',label:'I. Choose the correct answer',type:'exercise'},
+        {id:'ssg4-e2',label:'II. Fill in the blanks',type:'exercise'},
+        {id:'ssg4-e3',label:'III. Choose the correct statement',type:'exercise'},
+        {id:'ssg4-e4',label:'IV. Match the following',type:'exercise'},
+        {id:'ssg4-e5',label:'V. Answer briefly',type:'exercise'},
+        {id:'ssg4-e6',label:'VI. Answer in detail',type:'exercise'},
+        {id:'ssg4-e7',label:'VII. Map Work',type:'exercise'},
+      ]},
+      {id:'ss-g5',name:'Geography 5 – India: Population, Transport, Communication & Trade',topics:[
+        {id:'ssg5-t1',label:'Theory: Population – Distribution, Density, Growth',type:'theory'},
+        {id:'ssg5-t2',label:'Theory: Transport – Road, Rail, Air, Waterways',type:'theory'},
+        {id:'ssg5-t3',label:'Theory: Communication and Foreign Trade',type:'theory'},
+        {id:'ssg5-e1',label:'I. Choose the correct answer',type:'exercise'},
+        {id:'ssg5-e2',label:'II. Fill in the blanks',type:'exercise'},
+        {id:'ssg5-e3',label:'III. Choose the correct statement',type:'exercise'},
+        {id:'ssg5-e4',label:'IV. Match the following',type:'exercise'},
+        {id:'ssg5-e5',label:'V. Answer briefly',type:'exercise'},
+        {id:'ssg5-e6',label:'VI. Answer in detail',type:'exercise'},
+        {id:'ssg5-e7',label:'VII. Map Work',type:'exercise'},
+      ]},
+      {id:'ss-g6',name:'Geography 6 – Physical Geography of Tamil Nadu',topics:[
+        {id:'ssg6-t1',label:'Theory: Location, Relief features of TN',type:'theory'},
+        {id:'ssg6-t2',label:'Theory: Rivers of TN, Lakes, Water Bodies',type:'theory'},
+        {id:'ssg6-t3',label:'Theory: Climate, Soils, Natural Vegetation of TN',type:'theory'},
+        {id:'ssg6-e1',label:'I. Choose the correct answer',type:'exercise'},
+        {id:'ssg6-e2',label:'II. Fill in the blanks',type:'exercise'},
+        {id:'ssg6-e3',label:'III. Choose the correct statement',type:'exercise'},
+        {id:'ssg6-e4',label:'IV. Match the following',type:'exercise'},
+        {id:'ssg6-e5',label:'V. Answer briefly',type:'exercise'},
+        {id:'ssg6-e6',label:'VI. Answer in detail',type:'exercise'},
+        {id:'ssg6-e7',label:'VII. Map Work – Rivers and physical features of TN',type:'exercise'},
+      ]},
+      {id:'ss-g7',name:'Geography 7 – Human Geography of Tamil Nadu',topics:[
+        {id:'ssg7-t1',label:'Theory: Agriculture in TN – Paddy, Sugarcane, Banana',type:'theory'},
+        {id:'ssg7-t2',label:'Theory: Industries in TN – Auto, Textiles, IT',type:'theory'},
+        {id:'ssg7-t3',label:'Theory: Population, Urbanisation, Transport in TN',type:'theory'},
+        {id:'ssg7-e1',label:'I. Choose the correct answer',type:'exercise'},
+        {id:'ssg7-e2',label:'II. Fill in the blanks',type:'exercise'},
+        {id:'ssg7-e3',label:'III. Choose the correct statement',type:'exercise'},
+        {id:'ssg7-e4',label:'IV. Match the following',type:'exercise'},
+        {id:'ssg7-e5',label:'V. Answer briefly',type:'exercise'},
+        {id:'ssg7-e6',label:'VI. Answer in detail',type:'exercise'},
+        {id:'ssg7-e7',label:'VII. Map Work – Industries and districts of TN',type:'exercise'},
+      ]},
+      // ─── CIVICS ───
+      {id:'ss-c1',name:'Civics 1 – Indian Constitution',topics:[
+        {id:'ssc1-t1',label:'Theory: Preamble, Salient Features of Constitution',type:'theory'},
+        {id:'ssc1-t2',label:'Theory: Fundamental Rights, Directive Principles',type:'theory'},
+        {id:'ssc1-t3',label:'Theory: Fundamental Duties, Amendment Procedure',type:'theory'},
+        {id:'ssc1-e1',label:'I. Choose the correct answer',type:'exercise'},
+        {id:'ssc1-e2',label:'II. Fill in the blanks',type:'exercise'},
+        {id:'ssc1-e3',label:'III. Choose the correct statement',type:'exercise'},
+        {id:'ssc1-e4',label:'IV. Match the following',type:'exercise'},
+        {id:'ssc1-e5',label:'V. Answer briefly',type:'exercise'},
+        {id:'ssc1-e6',label:'VI. Answer in detail',type:'exercise'},
+      ]},
+      {id:'ss-c2',name:'Civics 2 – Central Government',topics:[
+        {id:'ssc2-t1',label:'Theory: Parliament – Lok Sabha, Rajya Sabha; President',type:'theory'},
+        {id:'ssc2-t2',label:'Theory: Prime Minister, Council of Ministers, Judiciary',type:'theory'},
+        {id:'ssc2-e1',label:'I. Choose the correct answer',type:'exercise'},
+        {id:'ssc2-e2',label:'II. Fill in the blanks',type:'exercise'},
+        {id:'ssc2-e3',label:'III. Choose the correct statement',type:'exercise'},
+        {id:'ssc2-e4',label:'IV. Match the following',type:'exercise'},
+        {id:'ssc2-e5',label:'V. Answer briefly',type:'exercise'},
+        {id:'ssc2-e6',label:'VI. Answer in detail',type:'exercise'},
+      ]},
+      {id:'ss-c3',name:'Civics 3 – State Government',topics:[
+        {id:'ssc3-t1',label:'Theory: Governor, Chief Minister, State Legislature',type:'theory'},
+        {id:'ssc3-t2',label:'Theory: High Court, Local Self Government',type:'theory'},
+        {id:'ssc3-e1',label:'I. Choose the correct answer',type:'exercise'},
+        {id:'ssc3-e2',label:'II. Fill in the blanks',type:'exercise'},
+        {id:'ssc3-e3',label:'III. Choose the correct statement',type:'exercise'},
+        {id:'ssc3-e4',label:'IV. Match the following',type:'exercise'},
+        {id:'ssc3-e5',label:'V. Answer briefly',type:'exercise'},
+        {id:'ssc3-e6',label:'VI. Answer in detail',type:'exercise'},
+      ]},
+      {id:'ss-c4',name:'Civics 4 – India\'s Foreign Policy',topics:[
+        {id:'ssc4-t1',label:'Theory: Principles of Foreign Policy, Non-Alignment',type:'theory'},
+        {id:'ssc4-t2',label:'Theory: Panchsheel, NAM, India and neighbours',type:'theory'},
+        {id:'ssc4-e1',label:'I. Choose the correct answer',type:'exercise'},
+        {id:'ssc4-e2',label:'II. Fill in the blanks',type:'exercise'},
+        {id:'ssc4-e3',label:'III. Choose the correct statement',type:'exercise'},
+        {id:'ssc4-e4',label:'IV. Match the following',type:'exercise'},
+        {id:'ssc4-e5',label:'V. Answer briefly',type:'exercise'},
+        {id:'ssc4-e6',label:'VI. Answer in detail',type:'exercise'},
+      ]},
+      {id:'ss-c5',name:'Civics 5 – India\'s International Relations',topics:[
+        {id:'ssc5-t1',label:'Theory: UNO – Structure, Organs, India\'s role',type:'theory'},
+        {id:'ssc5-t2',label:'Theory: SAARC, BRICS, Commonwealth, Bilateral Relations',type:'theory'},
+        {id:'ssc5-e1',label:'I. Choose the correct answer',type:'exercise'},
+        {id:'ssc5-e2',label:'II. Fill in the blanks',type:'exercise'},
+        {id:'ssc5-e3',label:'III. Choose the correct statement',type:'exercise'},
+        {id:'ssc5-e4',label:'IV. Match the following',type:'exercise'},
+        {id:'ssc5-e5',label:'V. Answer briefly',type:'exercise'},
+        {id:'ssc5-e6',label:'VI. Answer in detail',type:'exercise'},
+      ]},
+      // ─── ECONOMICS ───
+      {id:'ss-e1',name:'Economics 1 – Gross Domestic Product and its Growth',topics:[
+        {id:'sse1-t1',label:'Theory: GDP, GNP, NNP – concepts and measurement',type:'theory'},
+        {id:'sse1-t2',label:'Theory: Sectors of Economy, Economic Development',type:'theory'},
+        {id:'sse1-e1',label:'I. Choose the correct answer',type:'exercise'},
+        {id:'sse1-e2',label:'II. Fill in the blanks',type:'exercise'},
+        {id:'sse1-e3',label:'III. Choose the correct statement',type:'exercise'},
+        {id:'sse1-e4',label:'IV. Match the following',type:'exercise'},
+        {id:'sse1-e5',label:'V. Answer briefly',type:'exercise'},
+        {id:'sse1-e6',label:'VI. Answer in detail',type:'exercise'},
+      ]},
+      {id:'ss-e2',name:'Economics 2 – Globalization and Trade',topics:[
+        {id:'sse2-t1',label:'Theory: Globalization – Meaning, Effects on India',type:'theory'},
+        {id:'sse2-t2',label:'Theory: WTO, Trade Policy, Foreign Direct Investment',type:'theory'},
+        {id:'sse2-e1',label:'I. Choose the correct answer',type:'exercise'},
+        {id:'sse2-e2',label:'II. Fill in the blanks',type:'exercise'},
+        {id:'sse2-e3',label:'III. Choose the correct statement',type:'exercise'},
+        {id:'sse2-e4',label:'IV. Match the following',type:'exercise'},
+        {id:'sse2-e5',label:'V. Answer briefly',type:'exercise'},
+        {id:'sse2-e6',label:'VI. Answer in detail',type:'exercise'},
+      ]},
+      {id:'ss-e3',name:'Economics 3 – Food Security and Nutrition',topics:[
+        {id:'sse3-t1',label:'Theory: Food Security – Availability, Accessibility',type:'theory'},
+        {id:'sse3-t2',label:'Theory: PDS, Nutrition Policy, Malnutrition in India',type:'theory'},
+        {id:'sse3-e1',label:'I. Choose the correct answer',type:'exercise'},
+        {id:'sse3-e2',label:'II. Fill in the blanks',type:'exercise'},
+        {id:'sse3-e3',label:'III. Choose the correct statement',type:'exercise'},
+        {id:'sse3-e4',label:'IV. Match the following',type:'exercise'},
+        {id:'sse3-e5',label:'V. Answer briefly',type:'exercise'},
+        {id:'sse3-e6',label:'VI. Answer in detail',type:'exercise'},
+      ]},
+      {id:'ss-e4',name:'Economics 4 – Government and Taxes',topics:[
+        {id:'sse4-t1',label:'Theory: Types of Taxes – Direct and Indirect, GST',type:'theory'},
+        {id:'sse4-t2',label:'Theory: Government Budget, Fiscal Policy',type:'theory'},
+        {id:'sse4-e1',label:'I. Choose the correct answer',type:'exercise'},
+        {id:'sse4-e2',label:'II. Fill in the blanks',type:'exercise'},
+        {id:'sse4-e3',label:'III. Choose the correct statement',type:'exercise'},
+        {id:'sse4-e4',label:'IV. Match the following',type:'exercise'},
+        {id:'sse4-e5',label:'V. Answer briefly',type:'exercise'},
+        {id:'sse4-e6',label:'VI. Answer in detail',type:'exercise'},
+      ]},
+    ]
+  }
+};
+
+// ═══════════════════════════════════════════════════════
+// STATE — loaded async from IndexedDB in init()
+// ═══════════════════════════════════════════════════════
+let events       = [];
+let todos        = [];
+let completed    = {};
+let openChapters = {};
+
+let calYear=2026,calMonth=3;
+let selectedDate=null,selectedColor='#7c6af7';
+let currentSubject='tamil',todoFilter='all';
+
+function save(){
+  dbSet('sp_events',      events);
+  dbSet('sp_todos',       todos);
+  dbSet('sp_completed',   completed);
+  dbSet('sp_openChapters',openChapters);
+  dbSet('sp_initialized', true);
+}
+
+// ═══════════════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════════════
+function showSection(id,el){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById('section-'+id).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  if(el)el.classList.add('active');
+  else document.querySelectorAll('.nav-item')[['dashboard','calendar','progress','todo'].indexOf(id)].classList.add('active');
+  if(id==='calendar')renderCalendar();
+  if(id==='progress')renderProgress();
+  if(id==='todo')renderTodo();
+  if(id==='dashboard')renderDashboard();
+}
+function toggleSidebar(){
+  const s=document.getElementById('sidebar');
+  s.classList.toggle('expanded');
+}
+
+// ═══════════════════════════════════════════════════════
+// CALENDAR
+// ═══════════════════════════════════════════════════════
+const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+function renderCalendar(){
+  document.getElementById('calMonthLabel').textContent=MN[calMonth]+' '+calYear;
+  const grid=document.getElementById('calGrid');
+  grid.innerHTML='';
+  DN.forEach(d=>{const el=document.createElement('div');el.className='cal-day-label';el.textContent=d;grid.appendChild(el);});
+  const firstDay=new Date(calYear,calMonth,1).getDay();
+  const daysInMonth=new Date(calYear,calMonth+1,0).getDate();
+  const today=new Date();
+  for(let i=0;i<firstDay;i++){const el=document.createElement('div');el.className='cal-day empty';grid.appendChild(el);}
+  for(let d=1;d<=daysInMonth;d++){
+    const el=document.createElement('div');el.className='cal-day';
+    const dateStr=`${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const isToday=today.getFullYear()===calYear&&today.getMonth()===calMonth&&today.getDate()===d;
+    if(isToday)el.classList.add('today');
+    if(selectedDate===dateStr)el.classList.add('selected');
+
+    // Day number
+    const numDiv=document.createElement('div');
+    numDiv.className='cal-day-num';
+    numDiv.textContent=d;
+    el.appendChild(numDiv);
+
+    // Calendar events (chips) — show up to 2
+    const dayEvs=events.filter(e=>e.date===dateStr);
+    const shown=dayEvs.slice(0,2);
+    shown.forEach(ev=>{
+      const chip=document.createElement('div');
+      chip.className='cal-chip';
+      chip.style.background=ev.color||'#7c6af7';
+      chip.title=ev.title+(ev.time?' · '+ev.time:'');
+      chip.textContent=(ev.isHighTodo?'🔴 ':'')+(ev.title.length>14?ev.title.slice(0,13)+'…':ev.title);
+      chip.onclick=e=>{e.stopPropagation();selectCalDate(dateStr,d);};
+      el.appendChild(chip);
+    });
+    // High-priority todos on this day (not already in events)
+    const highTodos=todos.filter(t=>!t.done&&t.priority==='high'&&t.dueDate===dateStr&&!events.some(e=>e.date===dateStr&&e.id==='td-'+t.id));
+    if(highTodos.length&&shown.length<2){
+      highTodos.slice(0,2-shown.length).forEach(t=>{
+        const chip=document.createElement('div');
+        chip.className='cal-chip todo-chip';
+        chip.style.background='#f87171';
+        chip.title='🔴 '+t.title;
+        chip.textContent='🔴 '+(t.title.length>12?t.title.slice(0,11)+'…':t.title);
+        chip.onclick=e=>{e.stopPropagation();selectCalDate(dateStr,d);};
+        el.appendChild(chip);
+      });
+    }
+    // "+N more" overflow indicator
+    const total=dayEvs.length+highTodos.length;
+    const shownCount=Math.min(2,total);
+    if(total>shownCount){
+      const more=document.createElement('div');
+      more.style.cssText='font-size:9px;color:var(--text3);text-align:center;margin-top:1px';
+      more.textContent=`+${total-shownCount} more`;
+      el.appendChild(more);
+    }
+
+    el.onclick=()=>selectCalDate(dateStr,d);
+    grid.appendChild(el);
+  }
+  renderUpcoming();
+  if(selectedDate)showDayEvents(selectedDate);
+  else{document.getElementById('dayEvents').innerHTML='';document.getElementById('noEvents').style.display='none';}
+}
+function changeMonth(dir){
+  calMonth+=dir;
+  if(calMonth>11){calMonth=0;calYear++;}
+  if(calMonth<0){calMonth=11;calYear--;}
+  renderCalendar();
+}
+function selectCalDate(dateStr,d){
+  selectedDate=dateStr;
+  document.getElementById('selectedDateLabel').textContent=d+' '+MN[calMonth]+' '+calYear;
+  renderCalendar();
+}
+function showDayEvents(dateStr){
+  const evs=events.filter(e=>e.date===dateStr);
+  // Also show high-priority todos not already in events list
+  const highTodos=todos.filter(t=>!t.done&&t.priority==='high'&&t.dueDate===dateStr&&!events.some(e=>e.id==='td-'+t.id));
+  const container=document.getElementById('dayEvents');
+  const ne=document.getElementById('noEvents');
+  if(!evs.length&&!highTodos.length){container.innerHTML='';ne.style.display='block';return;}
+  ne.style.display='none';
+  const todoItems=highTodos.map(t=>`<div class="event-item" style="border-left:3px solid var(--red)">
+    <div class="event-dot" style="background:#f87171"></div>
+    <div class="event-info">
+      <div class="event-title">🔴 ${t.title}</div>
+      <div class="event-time">High Priority Task${t.dueTime?' · '+t.dueTime:''}</div>
+    </div>
+  </div>`).join('');
+  container.innerHTML=evs.map(e=>evHTML(e)).join('')+todoItems;
+}
+function evHTML(e){
+  return`<div class="event-item">
+    <div class="event-dot" style="background:${e.color}"></div>
+    <div class="event-info">
+      <div class="event-title">${e.title}</div>
+      <div class="event-time">${e.time||'All Day'}${e.notes?' · '+e.notes:''}${e.reminder?'<span class="reminder-badge">🔔</span>':''}</div>
+    </div>
+    <div class="event-del" onclick="deleteEvent('${e.id}')">🗑</div>
+  </div>`;
+}
+function renderUpcoming(){
+  const today=new Date();today.setHours(0,0,0,0);
+  const up=events.filter(e=>new Date(e.date)>=today).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,5);
+  const el=document.getElementById('upcomingEvents');
+  el.innerHTML=up.length?up.map(e=>evHTML(e)).join(''):'<div class="empty-state"><div class="empty-icon">📅</div><p>No upcoming events</p></div>';
+}
+function openAddEvent(d){
+  document.getElementById('evtTitle').value='';
+  document.getElementById('evtDate').value=d||selectedDate||'';
+  document.getElementById('evtTime').value='';
+  document.getElementById('evtNotes').value='';
+  document.getElementById('evtReminder').checked=true;
+  openModal('eventModal');
+}
+function selectColor(el){document.querySelectorAll('.color-swatch').forEach(s=>s.classList.remove('selected'));el.classList.add('selected');selectedColor=el.dataset.color;}
+function saveEvent(){
+  const title=document.getElementById('evtTitle').value.trim();
+  const date=document.getElementById('evtDate').value;
+  if(!title||!date){showToast('⚠️','Please enter a title and date');return;}
+  const ev={id:Date.now().toString(),title,date,time:document.getElementById('evtTime').value,color:selectedColor,notes:document.getElementById('evtNotes').value.trim(),reminder:document.getElementById('evtReminder').checked};
+  events.push(ev);save();closeModal('eventModal');renderCalendar();renderDashboard();showToast('✅','Event saved');
+  if(ev.reminder)scheduleNotif(ev.title,ev.date,ev.time);
+}
+function deleteEvent(id){events=events.filter(e=>e.id!==id);save();renderCalendar();renderDashboard();showToast('🗑','Event removed');}
+function scheduleNotif(title,date,time){
+  if(!('Notification'in window))return;
+  Notification.requestPermission().then(p=>{
+    if(p!=='granted')return;
+    const d=new Date(date+'T'+(time||'08:00'));
+    const rd=new Date(d.getTime()-86400000);
+    const delay=rd.getTime()-Date.now();
+    if(delay>0&&delay<172800000)setTimeout(()=>new Notification('📚 Study Reminder',{body:'Tomorrow: '+title}),delay);
+  });
+}
+
+// ═══════════════════════════════════════════════════════
+// PROGRESS TRACKER
+// ═══════════════════════════════════════════════════════
+function renderProgress(){
+  const tabs=document.getElementById('subjectTabs');
+  tabs.innerHTML=Object.entries(SUBJECTS).map(([k,s])=>{
+    const {pct}=getSubjProg(k);
+    const active=k===currentSubject?'active '+k:'';
+    return`<div class="subject-tab ${active} ${k}" onclick="switchSubject('${k}')">${s.icon} ${s.name} <span style="opacity:.6;font-size:10px">${pct}%</span></div>`;
+  }).join('');
+  renderSubjectContent();
+}
+function switchSubject(k){currentSubject=k;renderProgress();}
+
+function renderSubjectContent(){
+  const subj=SUBJECTS[currentSubject];
+  const c=document.getElementById('subjectContent');
+  const {done,total,pct}=getSubjProg(currentSubject);
+
+  let html=`<div class="subject-overall-bar">
+    <div class="subject-progress-header">
+      <div class="subject-progress-name" style="color:${subj.color}">${subj.name}</div>
+      <div class="subject-progress-num">${done} / ${total} items · ${pct}%</div>
+    </div>
+    <div class="big-progress-bar"><div class="big-progress-fill" style="width:${pct}%;background:${subj.color}"></div></div>
+  </div>`;
+
+  subj.chapters.forEach(ch=>{
+    const chDone=ch.topics.filter(t=>completed[t.id]).length;
+    const chPct=ch.topics.length?Math.round(chDone/ch.topics.length*100):0;
+    const isOpen=!!openChapters[ch.id];
+    html+=`<div class="chapter-group${isOpen?' open':''}" id="cg-${ch.id}">
+      <div class="chapter-header" onclick="toggleChapter('${ch.id}')">
+        <span class="chapter-toggle">▶</span>
+        <span class="chapter-name">${ch.name}</span>
+        <div class="chapter-progress-bar"><div class="chapter-progress-fill" style="width:${chPct}%;background:${subj.color}"></div></div>
+        <span class="chapter-pct">${chPct}%</span>
+      </div>
+      <div class="chapter-body">`;
+
+    // group topics by type
+    const typeOrder=['theory','exercise','grammar','writing','activity'];
+    const typeLabel={theory:'📖 Theory / Reading',exercise:'✏️ Exercises',grammar:'🔤 Grammar',writing:'✍️ Writing',activity:'🎯 Activity'};
+    const groups={};
+    ch.topics.forEach(t=>{if(!groups[t.type])groups[t.type]=[];groups[t.type].push(t);});
+
+    typeOrder.filter(tp=>groups[tp]).forEach(tp=>{
+      html+=`<div class="exercise-group">
+        <div class="exercise-group-label">${typeLabel[tp]||tp}</div>`;
+      groups[tp].forEach(t=>{
+        const done=completed[t.id];
+        html+=`<div class="topic-item${done?' done':''}" data-topic-id="${t.id}" onclick="toggleTopic('${t.id}')">
+          <div class="topic-check${done?' checked':''}">${done?'✓':''}</div>
+          <div class="topic-label">${t.label}</div>
+        </div>`;
+      });
+      html+=`</div>`;
+    });
+    html+=`</div></div>`;
+  });
+  c.innerHTML=html;
+}
+
+function toggleChapter(id){
+  openChapters[id]=!openChapters[id];
+  save();
+  const el=document.getElementById('cg-'+id);
+  if(el)el.classList.toggle('open',!!openChapters[id]);
+}
+function toggleTopic(topicId){
+  completed[topicId]=!completed[topicId];
+  save();
+  // Surgical DOM update — no full re-render so open chapters stay open
+  const item=document.querySelector(`[data-topic-id="${topicId}"]`);
+  if(item){
+    const ck=item.querySelector('.topic-check');
+    if(completed[topicId]){item.classList.add('done');ck.classList.add('checked');ck.textContent='✓';}
+    else{item.classList.remove('done');ck.classList.remove('checked');ck.textContent='';}
+  }
+  // Update chapter progress bar + pct (find parent chapter)
+  const cg=item&&item.closest('.chapter-group');
+  if(cg){
+    const chId=cg.id.replace('cg-','');
+    const subj=SUBJECTS[currentSubject];
+    const ch=subj.chapters.find(c=>c.id===chId);
+    if(ch){
+      const chDone=ch.topics.filter(t=>completed[t.id]).length;
+      const chPct=ch.topics.length?Math.round(chDone/ch.topics.length*100):0;
+      const fill=cg.querySelector('.chapter-progress-fill');
+      const pctEl=cg.querySelector('.chapter-pct');
+      if(fill)fill.style.width=chPct+'%';
+      if(pctEl)pctEl.textContent=chPct+'%';
+    }
+  }
+  // Update subject-level bar
+  const {done,total,pct}=getSubjProg(currentSubject);
+  const bigFill=document.querySelector('.big-progress-fill');
+  const bigNum=document.querySelector('.subject-progress-num');
+  if(bigFill)bigFill.style.width=pct+'%';
+  if(bigNum)bigNum.textContent=done+' / '+total+' items · '+pct+'%';
+  // Update tabs badge
+  updateTabBadge(currentSubject,pct);
+  // Update dashboard quietly
+  renderDashboard();
+  if(completed[topicId])showToast('✅','Marked complete!');
+}
+function updateTabBadge(key,pct){
+  const tab=document.querySelector(`.subject-tab.${key}`);
+  if(tab){
+    const badge=tab.querySelector('span');
+    if(badge)badge.textContent=pct+'%';
+  }
+}
+function getSubjProg(k){
+  const s=SUBJECTS[k];
+  const total=s.chapters.reduce((a,c)=>a+c.topics.length,0);
+  const done=s.chapters.reduce((a,c)=>a+c.topics.filter(t=>completed[t.id]).length,0);
+  return{total,done,pct:total?Math.round(done/total*100):0};
+}
+
+// ═══════════════════════════════════════════════════════
+// TO-DO
+// ═══════════════════════════════════════════════════════
+const SC_COLORS={Tamil:'#f472b6',English:'#60a5fa',Mathematics:'#4ade80',Science:'#fb923c','Social Science':'#a78bfa',General:'#9090a8'};
+let editingTodoId=null;
+
+function renderTodo(){
+  let list=[...todos];
+  if(todoFilter==='pending')list=list.filter(t=>!t.done);
+  else if(todoFilter==='done')list=list.filter(t=>t.done);
+  else if(todoFilter==='high')list=list.filter(t=>t.priority==='high'&&!t.done);
+  const pending=list.filter(t=>!t.done);
+  const done=list.filter(t=>t.done);
+  const c=document.getElementById('todoList');
+  if(!list.length){c.innerHTML='<div class="empty-state"><div class="empty-icon">✅</div><p>No tasks. Add your first task!</p></div>';return;}
+  let html=pending.map(t=>todoHTML(t)).join('');
+  if(done.length){html+=`<div class="done-section-label"><span>Completed (${done.length})</span><div class="done-divider"></div></div>`;html+=done.map(t=>todoHTML(t)).join('');}
+  c.innerHTML=html;
+}
+function todoHTML(t){
+  const sc=SC_COLORS[t.subject]||'#9090a8';
+  const pri=t.priority==='high'?'var(--red)':t.priority==='medium'?'var(--gold)':'var(--green)';
+  const dueStr=t.dueDate?`📅 ${t.dueDate}${t.dueTime?' '+t.dueTime:''}`:null;
+  return`<div class="todo-task${t.done?' done-task':''} priority-${t.priority}">
+    <div class="task-check${t.done?' checked':''}" onclick="toggleTodo('${t.id}')">${t.done?'✓':''}</div>
+    <div class="task-body">
+      <div class="task-title">${t.title}</div>
+      ${t.desc?`<div style="font-size:11px;color:var(--text2);margin-bottom:4px">${t.desc}</div>`:''}
+      <div class="task-meta">
+        ${t.subject?`<span class="task-tag" style="background:${sc}22;color:${sc}">${t.subject}</span>`:''}
+        <span class="task-tag" style="background:${pri}22;color:${pri}">${t.priority}</span>
+        ${dueStr?`<span class="task-date">${dueStr}</span>`:''}
+        ${t.reminder?'<span style="font-size:10px;color:var(--gold)">🔔</span>':''}
+      </div>
+    </div>
+    <div class="task-actions">
+      <button class="task-btn edit" onclick="openEditTodo('${t.id}')" title="Edit">✏️</button>
+      <button class="task-btn del" onclick="deleteTodo('${t.id}')" title="Delete">🗑</button>
+    </div>
+  </div>`;
+}
+function toggleTodo(id){const t=todos.find(t=>t.id===id);if(t){t.done=!t.done;save();renderTodo();renderDashboard();}}
+function deleteTodo(id){todos=todos.filter(t=>t.id!==id);save();renderTodo();renderDashboard();showToast('🗑','Task removed');}
+function filterTodo(f,btn){todoFilter=f;document.querySelectorAll('.todo-filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderTodo();}
+
+function openAddTodo(){
+  editingTodoId=null;
+  document.getElementById('todoModalTitle').textContent='New Task';
+  document.getElementById('editTodoId').value='';
+  document.getElementById('todoTitle').value='';
+  document.getElementById('todoDesc').value='';
+  document.getElementById('todoSubject').value='';
+  document.getElementById('todoPriority').value='medium';
+  document.getElementById('todoDueDate').value='';
+  document.getElementById('todoDueTime').value='';
+  document.getElementById('todoAddToCalendar').checked=false;
+  document.getElementById('todoReminder').checked=false;
+  openModal('todoModal');
+}
+function openEditTodo(id){
+  const t=todos.find(t=>t.id===id);if(!t)return;
+  editingTodoId=id;
+  document.getElementById('todoModalTitle').textContent='Edit Task';
+  document.getElementById('editTodoId').value=id;
+  document.getElementById('todoTitle').value=t.title;
+  document.getElementById('todoDesc').value=t.desc||'';
+  document.getElementById('todoSubject').value=t.subject||'';
+  document.getElementById('todoPriority').value=t.priority;
+  document.getElementById('todoDueDate').value=t.dueDate||'';
+  document.getElementById('todoDueTime').value=t.dueTime||'';
+  document.getElementById('todoAddToCalendar').checked=false;
+  document.getElementById('todoReminder').checked=t.reminder||false;
+  openModal('todoModal');
+}
+function saveTodo(){
+  const title=document.getElementById('todoTitle').value.trim();
+  if(!title){showToast('⚠️','Please enter a task title');return;}
+  const id=editingTodoId;
+  const data={
+    title,
+    desc:document.getElementById('todoDesc').value.trim(),
+    subject:document.getElementById('todoSubject').value,
+    priority:document.getElementById('todoPriority').value,
+    dueDate:document.getElementById('todoDueDate').value,
+    dueTime:document.getElementById('todoDueTime').value,
+    reminder:document.getElementById('todoReminder').checked,
+  };
+  if(id){
+    const idx=todos.findIndex(t=>t.id===id);
+    if(idx>-1){todos[idx]={...todos[idx],...data};showToast('✅','Task updated');}
+  } else {
+    const task={id:Date.now().toString(),done:false,...data};
+    todos.push(task);
+    const addToCal=document.getElementById('todoAddToCalendar').checked;
+    if(addToCal&&task.dueDate){
+      events.push({
+        id:'td-'+task.id,
+        title:'📝 '+task.title,
+        date:task.dueDate,
+        time:task.dueTime,
+        color:SC_COLORS[task.subject]||'#7c6af7',
+        notes:'Task deadline',
+        reminder:task.reminder,
+        isHighTodo:task.priority==='high',
+        fromTodo:true,
+      });
+    }
+    if(task.reminder&&task.dueDate)scheduleNotif(task.title,task.dueDate,task.dueTime);
+    showToast('✅','Task added: '+title+(addToCal&&task.dueDate?' · Added to Calendar':''));
+  }
+  save();closeModal('todoModal');renderTodo();renderDashboard();renderCalendar();
+}
+
+// ═══════════════════════════════════════════════════════
+// DASHBOARD
+// ═══════════════════════════════════════════════════════
+function renderDashboard(){
+  const now=new Date();
+  document.getElementById('todayDate').textContent=DN[now.getDay()]+', '+now.getDate()+' '+MN[now.getMonth()]+' '+now.getFullYear();
+  const keys=['tamil','english','maths','science','social'];
+  const allT=keys.reduce((s,k)=>s+getSubjProg(k).total,0);
+  const allD=keys.reduce((s,k)=>s+getSubjProg(k).done,0);
+  const oPct=allT?Math.round(allD/allT*100):0;
+  const subjCard=(k,l)=>{const{pct,done,total}=getSubjProg(k);return`<div class="stat-card ${k}"><div class="stat-label">${l}</div><div class="stat-val">${pct}%</div><div class="stat-pct">${done}/${total} items</div><div class="stat-bar"><div class="stat-bar-fill" style="width:${pct}%;background:var(--${k})"></div></div></div>`;};
+  document.getElementById('dashStats').innerHTML=`<div class="stat-card overall"><div class="stat-label">Overall Progress</div><div class="stat-val">${oPct}%</div><div class="stat-pct">${allD}/${allT} items</div><div class="stat-bar"><div class="stat-bar-fill" style="width:${oPct}%;background:linear-gradient(90deg,var(--accent),var(--gold))"></div></div></div>${subjCard('tamil','Tamil')}${subjCard('english','English')}${subjCard('maths','Maths')}${subjCard('science','Science')}${subjCard('social','Social')}`;
+
+  const todayStr=now.toISOString().split('T')[0];
+  const todayEvs=events.filter(e=>e.date===todayStr);
+  const todayHighTodos=todos.filter(t=>!t.done&&t.priority==='high'&&t.dueDate===todayStr&&!events.some(e=>e.id==='td-'+t.id));
+  const allTodayItems=[...todayEvs,...todayHighTodos.map(t=>({title:'🔴 '+t.title,color:'#f87171',time:t.dueTime||'High Priority'}))];
+  document.getElementById('dashEvents').innerHTML=allTodayItems.length
+    ?allTodayItems.slice(0,4).map(e=>`<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border)"><div style="width:7px;height:7px;border-radius:50%;background:${e.color};flex-shrink:0"></div><div><div style="font-size:12px">${e.title}</div><div style="font-size:10px;color:var(--text3)">${e.time||'All Day'}</div></div></div>`).join('')
+    :'<div style="color:var(--text3);font-size:12px;padding:6px 0">No events today</div>';
+
+  const pending=todos.filter(t=>!t.done).slice(0,5);
+  document.getElementById('dashTodo').innerHTML=pending.length
+    ?pending.map(t=>{const c=SC_COLORS[t.subject]||'#9090a8';const p=t.priority==='high'?'var(--red)':t.priority==='medium'?'var(--gold)':'var(--green)';return`<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border)"><div style="width:7px;height:7px;border-radius:50%;background:${p};flex-shrink:0"></div><div style="flex:1"><div style="font-size:12px">${t.title}</div>${t.dueDate?`<div style="font-size:10px;color:var(--text3)">Due: ${t.dueDate}</div>`:''}</div>${t.subject?`<span style="font-size:9px;padding:2px 5px;border-radius:3px;background:${c}22;color:${c}">${t.subject}</span>`:''}</div>`;}).join('')
+    :'<div style="color:var(--text3);font-size:12px;padding:6px 0">All tasks completed! 🎉</div>';
+}
+
+// ═══════════════════════════════════════════════════════
+// MODAL HELPERS
+// ═══════════════════════════════════════════════════════
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+document.querySelectorAll('.modal-overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open');}));
+
+// ═══════════════════════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════════════════════
+function showToast(icon,msg){
+  const c=document.getElementById('toastContainer');
+  const t=document.createElement('div');t.className='toast';
+  t.innerHTML=`<span class="toast-icon">${icon}</span><span>${msg}</span>`;
+  c.appendChild(t);
+  setTimeout(()=>{t.style.opacity='0';t.style.transition='opacity .3s';setTimeout(()=>t.remove(),300);},3200);
+}
+
+// ═══════════════════════════════════════════════════════
+// REMINDER CHECK ON LOAD
+// ═══════════════════════════════════════════════════════
+function checkReminders(){
+  const tom=new Date();tom.setDate(tom.getDate()+1);
+  const ts=tom.toISOString().split('T')[0];
+  events.filter(e=>e.reminder&&e.date===ts).forEach(e=>showToast('🔔','Tomorrow: '+e.title));
+  todos.filter(t=>t.reminder&&t.dueDate===ts&&!t.done).forEach(t=>showToast('🔔','Due tomorrow: '+t.title));
+}
+
+// ═══════════════════════════════════════════════════════
+// EXPORT / IMPORT  (permanent backup to a .json file)
+// ═══════════════════════════════════════════════════════
+function exportData(){
+  const blob=new Blob([JSON.stringify({events,todos,completed,openChapters},null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='study_planner_backup_'+new Date().toISOString().slice(0,10)+'.json';
+  a.click();showToast('💾','Backup downloaded!');
+}
+function importData(){
+  const inp=document.createElement('input');inp.type='file';inp.accept='.json';
+  inp.onchange=async e=>{
+    const file=e.target.files[0];if(!file)return;
+    const text=await file.text();
+    try{
+      const d=JSON.parse(text);
+      if(d.events)events=d.events;
+      if(d.todos)todos=d.todos;
+      if(d.completed)completed=d.completed;
+      if(d.openChapters)openChapters=d.openChapters;
+      save();renderDashboard();renderCalendar();renderTodo();renderProgress();
+      showToast('✅','Data restored from backup!');
+    }catch{showToast('❌','Invalid backup file');}
+  };
+  inp.click();
+}
+
+// ═══════════════════════════════════════════════════════
+// INIT — async: load from IndexedDB first, then render
+// ═══════════════════════════════════════════════════════
+async function init(){
+  // Load all state from IndexedDB (falls back to localStorage automatically)
+  const [ev, td, cp, oc, initialized] = await Promise.all([
+    dbGet('sp_events',      null),
+    dbGet('sp_todos',       null),
+    dbGet('sp_completed',   null),
+    dbGet('sp_openChapters',null),
+    dbGet('sp_initialized', false),
+  ]);
+
+  // Only restore if we have saved data
+  if(ev   !== null) events       = ev;
+  if(td   !== null) todos        = td;
+  if(cp   !== null) completed    = cp;
+  if(oc   !== null) openChapters = oc;
+
+  // Seed sample data ONLY on very first ever launch (sentinel flag)
+  if(!initialized){
+    const today=new Date();
+    const fmt=d=>{const x=new Date(today);x.setDate(x.getDate()+d);return x.toISOString().split('T')[0];};
+    events=[
+      {id:'ev1',title:'Maths Quarterly Exam',date:fmt(7),time:'09:00',color:'#4ade80',notes:'Chapters 1–3',reminder:true},
+      {id:'ev2',title:'Science Project Submission',date:fmt(14),time:'',color:'#fb923c',notes:'Units 1 & 2',reminder:true},
+      {id:'ev3',title:'Tamil Oral Exam',date:fmt(3),time:'10:00',color:'#f472b6',notes:'',reminder:true},
+    ];
+    todos=[
+      {id:'td1',title:'Complete Exercise 1.1 to 1.3',desc:'Cartesian Product problems',subject:'Mathematics',priority:'high',dueDate:fmt(2),dueTime:'17:00',reminder:true,done:false},
+      {id:'td2',title:"Read 'His First Flight' prose",desc:'',subject:'English',priority:'medium',dueDate:fmt(1),dueTime:'',reminder:false,done:false},
+      {id:'td3',title:"Revise Newton's Laws of Motion",desc:'All three laws + numerical',subject:'Science',priority:'high',dueDate:fmt(3),dueTime:'',reminder:true,done:false},
+      {id:'td4',title:'Draw India Physical Map',desc:'Mark all major rivers',subject:'Social Science',priority:'low',dueDate:fmt(5),dueTime:'',reminder:false,done:false},
+      {id:'td5',title:'Tamil – இயல் 1 exercises',desc:'குறுவினா and சிறுவினா',subject:'Tamil',priority:'medium',dueDate:fmt(-1),dueTime:'',reminder:false,done:true},
+    ];
+    save(); // also sets sp_initialized=true
+  }
+
+  // Render UI
+  renderDashboard();
+  renderCalendar();
+  setTimeout(checkReminders,1500);
+
+  if('Notification'in window&&Notification.permission==='default'){
+    setTimeout(()=>Notification.requestPermission(),3000);
+  }
+
+  // Show storage badge
+  const sn=document.getElementById('storageNotice');
+  sn.textContent='💾 Data saved on device (IndexedDB + localStorage)';
+  setTimeout(()=>{sn.style.opacity='0';sn.style.transition='opacity .5s';setTimeout(()=>sn.style.display='none',500);},5000);
+}
+init();
+</script>
+</body>
+</html>
